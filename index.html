@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บ้านใกล้ MRT · บางแค–หลักสอง</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#0D1311;--panel:rgba(18,25,22,.88);--line:rgba(216,184,120,.2);--ink:#F1ECE2;--soft:#AEB8B2;--mute:#7F8A84;--gold:#D8B878;--mrt:#4C86F0;--ok:#9EE0B4;--warn:#F0B48A;--bad:#F09A9A}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans Thai',Tahoma,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:'Noto Serif Thai',Georgia,serif;font-weight:700;margin:0;line-height:1.2}
+img{display:block}button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.app{position:relative;height:100vh}
+#map{position:absolute;inset:0;background:#0B100E}
+.leaflet-container{font-family:inherit}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.78) contrast(.92) saturate(.5)}
+.leaflet-control-attribution{background:rgba(13,19,17,.7)!important;color:var(--mute)!important}.leaflet-control-attribution a{color:#B9C4BE!important}
+.leaflet-bar a{background:#141C19!important;color:var(--ink)!important;border-color:var(--line)!important}
+.pp{display:flex;align-items:center;gap:6px;background:#141C19;border:1.5px solid var(--gold);color:var(--ink);border-radius:30px;padding:3px 11px 3px 3px;font-weight:600;font-size:13px;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.55);transform:translate(-50%,-50%);width:max-content;transition:transform .18s}
+.pp img,.pp i{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#2A3631;flex:none}
+.pp.pin::after{content:"★";color:var(--gold);margin-left:2px}
+.pp.on{background:var(--gold);color:#141C19;transform:translate(-50%,-50%) scale(1.15)}.pp.on::after{color:#141C19}
+.pp.new{position:relative}.pp.new::before{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid #141C19}
+.pp.dim{opacity:.45;border-color:var(--mute)}
+.st{width:14px;height:14px;border-radius:50%;background:var(--ink);border:4px solid var(--mrt);transform:translate(-50%,-50%)}
+.stl{color:#9DBBF7;font-size:12px;font-weight:600;white-space:nowrap;transform:translate(-50%,6px);text-shadow:0 1px 3px #000;width:max-content}
+.poi{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1E2622;border:1px solid #4A5650;color:#C9D2CD;transform:translate(-50%,-50%)}
+.poi svg{width:14px;height:14px}
+.panel{position:absolute;left:16px;top:16px;bottom:16px;width:410px;background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;z-index:500}
+.ph{padding:20px 20px 8px}.ph h1{font-size:25px}.ph p{color:var(--soft);margin:3px 0 0;font-size:13.5px}
+.live{display:inline-flex;align-items:center;gap:6px}.live b{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.work{display:flex;align-items:center;gap:8px;margin:10px 20px 4px;padding:8px 12px;border-radius:12px;background:rgba(76,134,240,.08);border:1px solid rgba(76,134,240,.25);font-size:13.5px;color:var(--soft)}
+.work select{flex:1;background:#141C19;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-height:36px}
+.tabs{display:flex;gap:6px;padding:8px 20px 10px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;border:1px solid var(--line);border-radius:30px;padding:0 14px;font-size:14px;color:var(--soft);background:none;cursor:pointer;min-height:40px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.tab.on{background:var(--gold);color:#141C19;border-color:var(--gold);font-weight:600}
+.tab em{font-style:normal;font-size:12px;opacity:.75}
+.sort{display:flex;justify-content:space-between;align-items:center;padding:0 20px 8px;font-size:13px;color:var(--soft)}
+.sort select{background:#141C19;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:13px}
+.list{overflow:auto;padding:2px 12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.it{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:8px;border-radius:14px;border:1px solid transparent;cursor:pointer;text-align:left;background:none;width:100%;text-decoration:none;color:inherit}
+.it:hover,.it.on{background:rgba(216,184,120,.08);border-color:var(--line)}
+.it.dim{opacity:.6}
+.th{position:relative;width:104px;height:84px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#2A3631,#1A221F)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th .no{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:var(--mute);text-align:center;padding:6px}
+.it h3{font-family:inherit;font-size:15.5px;font-weight:600}
+.it .m{font-size:13px;color:var(--soft)}.it .p{color:var(--gold);font-weight:600;font-size:17px;margin-top:2px;display:flex;gap:8px;align-items:baseline}
+.it .p s{color:var(--mute);font-size:13px;font-weight:400}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.tag{font-size:11.5px;border-radius:20px;padding:0 8px;line-height:20px;background:rgba(255,255,255,.06);color:var(--soft)}
+.tag.g{background:rgba(143,209,165,.15);color:var(--ok)}.tag.y{background:rgba(216,184,120,.15);color:var(--gold)}.tag.o{background:rgba(240,180,138,.14);color:var(--warn)}.tag.r{background:rgba(240,154,154,.14);color:var(--bad)}
+.sec{font-size:13px;color:var(--gold);padding:10px 8px 2px}
+.empty{color:var(--soft);font-size:14px;padding:20px 8px;text-align:center}
+.layers{position:absolute;right:16px;top:16px;z-index:500;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:380px}
+.lt{background:var(--panel);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:30px;min-height:40px;padding:0 14px;font-size:13px;color:var(--soft);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.lt[aria-pressed=true]{color:var(--ink);border-color:var(--gold)}
+.lt svg{width:14px;height:14px}
+.sheet{position:absolute;right:16px;bottom:16px;width:min(600px,calc(100% - 460px));max-height:calc(100% - 90px);overflow:auto;background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:22px;display:grid;grid-template-columns:230px minmax(0,1fr);z-index:600;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.sheet[hidden]{display:none}
+.gal{background:#2A3631}.gal img{width:100%;height:100%;min-height:260px;object-fit:cover}
+.gal .no{display:grid;place-items:center;height:100%;min-height:200px;color:var(--mute);font-size:13px;padding:16px;text-align:center}
+.x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(13,19,17,.7);cursor:pointer;display:grid;place-items:center}
+.sb{padding:18px 20px;position:relative}.sb h2{font-size:21px;padding-right:44px}.sb .loc{color:var(--soft);font-size:13.5px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0}.price b{font-family:'Noto Serif Thai',serif;font-size:28px;color:var(--gold)}.price s{color:var(--mute)}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 10px}.kv div{background:rgba(255,255,255,.05);border-radius:10px;padding:6px;text-align:center}.kv b{display:block;font-size:17px}.kv span{font-size:12px;color:var(--soft)}
+.cm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;background:rgba(76,134,240,.08);border:1px solid rgba(76,134,240,.25);border-radius:12px;padding:10px 12px}
+.cm .n{font-family:'Noto Serif Thai',serif;font-size:26px;line-height:1}.cm .n small{font-size:13px;font-family:'IBM Plex Sans Thai',sans-serif;color:var(--soft)}
+.cm .bar{display:flex;height:6px;border-radius:4px;overflow:hidden;gap:2px}
+.cm .lg{grid-column:1/-1;font-size:12px;color:var(--soft)}
+.hist{margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.hist svg{width:100%;height:36px}.hist span{font-size:12.5px;color:var(--soft);text-align:right}
+.nt{font-size:13px;color:var(--soft);margin-top:10px}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:12px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:14px;background:none;cursor:pointer}
+.btn.s{background:var(--gold);color:#141C19;font-weight:600}.btn svg{width:16px;height:16px}
+.small{font-size:12px;color:var(--mute);margin-top:8px}
+.err{position:absolute;inset:0;display:grid;place-items:center;z-index:900;background:var(--bg);color:var(--soft);padding:24px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:900px){
+ html,body{height:auto}body{overflow:auto}.app{height:auto;display:flex;flex-direction:column}
+ #map{position:relative;height:56vh;order:1}
+ .layers{top:10px;right:10px;left:10px;max-width:none;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}
+ .sheet{position:relative;inset:auto;width:auto;max-height:none;margin:-28px 10px 0;order:2;grid-template-columns:1fr}
+ .gal img{min-height:200px;height:220px}
+ .panel{position:relative;inset:auto;width:auto;margin:12px 10px 20px;order:3;backdrop-filter:none}
+ .list{overflow:visible}
+}
+</style></head><body>
+<div class="app">
+ <div id="map" role="region" aria-label="แผนที่บ้าน"></div>
+ <div class="layers" id="layers"></div>
+ <aside class="panel" aria-label="รายการบ้าน">
+  <div class="ph"><h1>บ้านใกล้ MRT</h1><p><span class="live"><b></b><span id="upd">กำลังโหลด…</span></span> · บางแค–หลักสอง · ≤ 10 ล้าน</p></div>
+  <label class="work">ที่ทำงาน <select id="work" aria-label="สถานี MRT ที่ทำงาน"></select></label>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="sort"><span id="count"></span><label>เรียง <select id="sort"><option value="mrt">ใกล้ MRT</option><option value="price">ราคาต่ำ–สูง</option><option value="commute">เดินทางเร็ว</option><option value="new">ใหม่ล่าสุด</option></select></label></div>
+  <div class="list" id="list"></div>
+ </aside>
+ <section class="sheet" id="sheet" hidden aria-live="polite"></section>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(async()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtM=n=>n==null?'ไม่ระบุราคา':(n/1e6).toLocaleString('th-TH',{maximumFractionDigits:2})+' ล้าน';
+const ic={
+ bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+ train:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4L1.5 9.6 9 8.9z"/></svg>',
+ ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v6H4V5h6"/></svg>',
+ x:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+// Blue Line: the branch from Lak Song to Tha Phra, then the loop from Tha Phra via Itsaraphap
+const BRANCH=['หลักสอง','บางแค','ภาษีเจริญ','เพชรเกษม 48','บางหว้า','บางไผ่','ท่าพระ'];
+const LOOP=['ท่าพระ','อิสรภาพ','สนามไชย','สามยอด','วัดมังกร','หัวลำโพง','สามย่าน','สีลม','ลุมพินี','คลองเตย','ศูนย์การประชุมแห่งชาติสิริกิติ์','สุขุมวิท','เพชรบุรี','พระราม 9','ศูนย์วัฒนธรรมแห่งประเทศไทย','ห้วยขวาง','สุทธิสาร','รัชดาภิเษก','ลาดพร้าว','พหลโยธิน','สวนจตุจักร','กำแพงเพชร','บางซื่อ','เตาปูน','บางโพ','บางอ้อ','บางพลัด','สิรินธร','บางยี่ขัน','บางขุนนนท์','ไฟฉาย','จรัญฯ 13'];
+const stops=(from,to)=>{const i=BRANCH.indexOf(from),j=BRANCH.indexOf(to);if(i<0)return null;if(j>=0)return Math.abs(i-j);const k=LOOP.indexOf(to);return k<0?null:(6-i)+Math.min(k,LOOP.length-k)};
+console.assert(stops('หลักสอง','สีลม')===13&&stops('บางแค','บางแค')===0&&stops('หลักสอง','จรัญฯ 13')===7,'stops self-check');
+const MRT=[['บางไผ่',13.72462,100.46508],['บางหว้า',13.72027,100.45702],['เพชรเกษม 48',13.71556,100.44545],['ภาษีเจริญ',13.71291,100.43433],['บางแค',13.71194,100.42234],['หลักสอง',13.71088,100.40948]];
+const POI=[['shop','เดอะมอลล์ บางแค',13.71325,100.40783],['shop','ซีคอน บางแค',13.71159,100.43411],['shop','บิ๊กซี เพชรเกษม',13.70687,100.38112],['shop','แม็คโคร บางบอน',13.67061,100.40793],['hosp','รพ.เกษมราษฎร์ บางแค',13.71011,100.39802],['hosp','รพ.พญาไท 3',13.72288,100.46406]];
+const km=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+
+let D;
+try{D=await (await fetch('data.json',{cache:'no-cache'})).json()}catch(e){document.body.insertAdjacentHTML('beforeend','<div class="err">โหลดข้อมูลไม่สำเร็จ ลองรีเฟรชอีกครั้ง</div>');return}
+const day=D.updated.slice(0,10);
+$('upd').textContent='อัปเดต '+new Date(D.updated).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' น.';
+const LP=JSON.parse(localStorage.getItem('pins')||'{}');
+const H=D.houses.map(h=>{
+ const n=MRT.map(s=>[s[0],km(h.lat,h.lng,s[1],s[2])]).sort((a,b)=>a[1]-b[1])[0];
+ const top=Math.max(h.was||0,...h.hist.map(x=>x[1]));
+ return {...h,mrt:n[0],mrtKm:Math.round(n[1]*10)/10,top,drop:h.price!=null&&top>h.price,isNew:h.found===day,sold:/ขายแล้ว/.test(h.status),pin:h.id in LP?LP[h.id]:h.pin};
+});
+let work=localStorage.getItem('work')||'';
+$('work').innerHTML='<option value="">เลือกสถานี MRT สายสีน้ำเงิน</option>'+[...BRANCH,...LOOP.slice(1)].map(s=>`<option${s===work?' selected':''}>${s}</option>`).join('');
+const commute=h=>{if(!work)return null;const s=stops(h.mrt,work);if(s==null)return null;const walk=Math.round(h.mrtKm*1.3*12),ride=Math.round(s*2.3);return {walk,ride,s,total:walk+5+ride}};
+
+const map=L.map('map',{zoomControl:false}).setView([13.703,100.415],14);
+L.control.zoom({position:'bottomright'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+const G={mrt:L.layerGroup().addTo(map),shop:L.layerGroup().addTo(map),hosp:L.layerGroup().addTo(map)},gH=L.layerGroup().addTo(map),layerOn={mrt:true,shop:true,hosp:true};
+L.polyline(MRT.map(s=>[s[1],s[2]]),{color:'#4C86F0',weight:6,opacity:.9}).addTo(G.mrt);
+MRT.forEach(s=>L.marker([s[1],s[2]],{icon:L.divIcon({className:'',html:'<div class="st"></div><div class="stl">MRT '+s[0]+'</div>',iconSize:[0,0]}),keyboard:false}).addTo(G.mrt));
+POI.forEach(p=>L.marker([p[2],p[3]],{icon:L.divIcon({className:'',html:`<div class="poi">${p[0]==='shop'?ic.bag:ic.plus}</div>`,iconSize:[0,0]}),title:p[1]}).bindTooltip(p[1],{direction:'top',offset:[0,-14]}).addTo(G[p[0]]));
+
+const TABS=[['all','ยังขายอยู่',h=>!h.sold],['pin','ปักหมุด',h=>h.pin],['new','ใหม่วันนี้',h=>h.isNew],['drop','ราคาลด',h=>h.drop],['single','บ้านเดี่ยว',h=>h.type==='บ้านเดี่ยว'&&!h.sold],['first','มือ 1',null],['sold','อาจขายแล้ว',h=>h.sold]];
+const big=n=>n==null?1e12:n;
+const sorters={mrt:(a,b)=>a.mrtKm-b.mrtKm,price:(a,b)=>big(a.price)-big(b.price),commute:(a,b)=>big((commute(a)||{}).total)-big((commute(b)||{}).total),new:(a,b)=>b.found.localeCompare(a.found)};
+const thumb=(src,alt,cls)=>`<div class="${cls}">${src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer">`:'<div class="no">ยังไม่มีรูป<br>เปิดดูในประกาศ</div>'}</div>`;
+const tags=h=>[h.pin&&'<span class="tag y">ปักหมุด</span>',h.isNew&&'<span class="tag g">ใหม่วันนี้</span>',h.drop&&`<span class="tag o">ลด ${Math.round((1-h.price/h.top)*100)}%</span>`,h.sold&&'<span class="tag r">อาจขายแล้ว</span>',h.status==='ยังไม่ยืนยัน'&&'<span class="tag">ยังไม่ยืนยันสถานะ</span>',`<span class="tag">${esc(h.type)}</span>`,`<span class="tag">${esc(h.hand)}</span>`].filter(Boolean).join('');
+let tab='all',sel=null;
+
+function render(){
+ const t=TABS.find(x=>x[0]===tab),rows=t[2]?H.filter(t[2]).sort(sorters[$('sort').value]):[];
+ $('tabs').innerHTML=TABS.map(x=>`<button class="tab${x[0]===tab?' on':''}" role="tab" aria-selected="${x[0]===tab}" data-tab="${x[0]}">${x[1]} <em>${x[2]?H.filter(x[2]).length:D.projects.length}</em></button>`).join('');
+ $('count').textContent=t[2]?`${rows.length} หลัง`:`${D.projects.length} โครงการ`;
+ let html=rows.map(h=>{const c=commute(h);return `<button class="it${h.id===sel?' on':''}${h.sold?' dim':''}" data-id="${h.id}">${thumb(h.img,h.name,'th')}<div><h3>${esc(h.name)}</h3><div class="tags">${tags(h)}</div><div class="m">${h.land?h.land+' ตร.ว. · ':''}${h.bed?h.bed+' นอน · ':''}MRT ${esc(h.mrt)} ${h.mrtKm} กม.${c?` · ${c.total} นาที`:''}</div><div class="p">${fmtM(h.price)}${h.drop?`<s>${fmtM(h.top)}</s>`:''}</div></div></button>`}).join('');
+ if(tab==='all'||tab==='first')html+='<div class="sec">โครงการใหม่ มือ 1</div>'+D.projects.map(p=>`<a class="it" href="${esc(p.url)}" target="_blank" rel="noopener">${thumb(p.img,p.name,'th')}<div><h3>${esc(p.name)}</h3><div class="tags"><span class="tag g">มือ 1</span><span class="tag">${esc(p.dev)}</span><span class="tag">${esc(p.status)}</span></div><div class="m">${esc(p.type)} · ${esc(p.area)} · ${esc(p.near)}</div><div class="p">เริ่ม ${fmtM(p.from)}${p.to?` – ${fmtM(p.to)}`:''}</div></div></a>`).join('');
+ $('list').innerHTML=html||'<p class="empty">ยังไม่มีบ้านในหมวดนี้</p>';
+ gH.clearLayers();
+ rows.forEach(h=>L.marker([h.lat,h.lng],{icon:L.divIcon({className:'',html:`<div class="pp${h.id===sel?' on':''}${h.pin?' pin':''}${h.isNew?' new':''}${h.sold?' dim':''}">${h.img?`<img src="${esc(h.img)}" alt="" referrerpolicy="no-referrer">`:'<i></i>'}${h.price==null?'?':fmtM(h.price).replace(' ล้าน','ล.')}</div>`,iconSize:[0,0]}),title:h.name,zIndexOffset:h.id===sel?1000:0,riseOnHover:true}).on('click',()=>choose(h.id,false)).addTo(gH));
+ $('layers').innerHTML=[['mrt','MRT',ic.train],['shop','ห้าง/ตลาด',ic.bag],['hosp','โรงพยาบาล',ic.plus]].map(l=>`<button class="lt" aria-pressed="${layerOn[l[0]]}" data-layer="${l[0]}">${l[2]}${l[1]}</button>`).join('');
+ sheet();
+}
+function sheet(){
+ const h=H.find(x=>x.id===sel),el=$('sheet');
+ if(!h){el.hidden=true;return}
+ el.hidden=false;
+ const c=commute(h),hs=h.hist.length?h.hist:[[h.found,h.price]],vals=hs.map(x=>x[1]).filter(v=>v!=null),mx=Math.max(...vals),mn=Math.min(...vals);
+ const pts=hs.length>1?hs.map((x,i)=>`${i/(hs.length-1)*300},${mx===mn?18:32-(x[1]-mn)/(mx-mn)*28}`).join(' '):'0,18 300,18';
+ el.innerHTML=`<div class="gal">${h.img?`<img src="${esc(h.img)}" alt="${esc(h.name)}" referrerpolicy="no-referrer">`:'<div class="no">ยังไม่มีรูป · เปิดดูในประกาศ</div>'}</div>
+ <div class="sb"><button class="x" data-close aria-label="ปิด">${ic.x}</button><h2>${esc(h.name)}</h2><div class="loc">${esc(h.loc)} · ${esc(h.cond)}</div>
+ <div class="price"><b>${h.price==null?'ไม่ระบุราคา':'฿'+h.price.toLocaleString('th-TH')}</b>${h.drop?`<s>฿${h.top.toLocaleString('th-TH')}</s>`:''}</div><div class="tags">${tags(h)}</div>
+ <div class="kv"><div><b>${h.land??'–'}</b><span>ตร.ว.</span></div><div><b>${h.area??'–'}</b><span>ตร.ม.</span></div><div><b>${h.bed??'–'}</b><span>นอน</span></div><div><b>${h.bath??'–'}</b><span>น้ำ</span></div></div>
+ ${c?`<div class="cm"><div class="n">${c.total}<small> นาที</small></div><div class="bar"><i style="flex:${c.walk};background:#D8B878"></i><i style="flex:5;background:#5B6661"></i><i style="flex:${Math.max(c.ride,1)};background:#4C86F0"></i></div><div class="lg">ไปสถานี${esc(work)} โดยประมาณ · ถึง MRT ${esc(h.mrt)} ~${c.walk} นาที (${h.mrtKm} กม.) · รอรถ 5 · นั่ง ${c.s} สถานี ${c.ride} นาที</div></div>`:`<div class="cm"><div class="lg">MRT ${esc(h.mrt)} ห่าง ${h.mrtKm} กม. (เส้นตรง) · เลือกสถานีที่ทำงานด้านซ้ายเพื่อดูเวลาเดินทาง</div></div>`}
+ <div class="hist"><svg viewBox="0 0 300 36" preserveAspectRatio="none" aria-label="ประวัติราคา"><polyline points="${pts}" fill="none" stroke="#D8B878" stroke-width="2"/></svg><span>${h.drop?'ราคาลดจาก '+fmtM(h.top):'ราคายังไม่เปลี่ยน'}<br>พบครั้งแรก ${esc(h.found)} · เช็กล่าสุด ${esc(h.checked)}</span></div>
+ ${h.note?`<p class="nt">${esc(h.note)}</p>`:''}
+ <div class="acts"><a class="btn s" href="${esc(h.url)}" target="_blank" rel="noopener">${ic.ext}ดูประกาศและรูปทั้งหมด</a><button class="btn" data-pin="${h.id}" aria-pressed="${h.pin}">${ic.star}${h.pin?'เลิกปักหมุด':'ปักหมุด'}</button></div>
+ <p class="small">ปักหมุดในเว็บจะจำไว้ในเครื่องนี้ · ปักหมุดให้ทุกเครื่องเห็นได้ที่ <a href="${esc(D.sheet)}" target="_blank" rel="noopener" style="color:var(--gold)">Google Sheet</a>${h.geo==='ประมาณ'?' · ตำแหน่งบนแผนที่เป็นค่าประมาณ':''}</p></div>`;
+}
+function choose(id,fly=true){
+ sel=id;render();
+ const h=H.find(x=>x.id===id);
+ if(fly)map.flyTo([h.lat,h.lng],15,{duration:.6});
+ if(innerWidth<=900)$('sheet').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tab],[data-id],[data-close],[data-pin],[data-layer]');if(!t)return;
+ if(t.dataset.tab){tab=t.dataset.tab;render()}
+ else if(t.dataset.id)choose(t.dataset.id);
+ else if(t.hasAttribute('data-close')){sel=null;render()}
+ else if(t.dataset.pin){const h=H.find(x=>x.id===t.dataset.pin);h.pin=!h.pin;LP[h.id]=h.pin;localStorage.setItem('pins',JSON.stringify(LP));render()}
+ else if(t.dataset.layer){const k=t.dataset.layer;layerOn[k]=!layerOn[k];layerOn[k]?G[k].addTo(map):map.removeLayer(G[k]);render()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel){sel=null;render()}});
+$('sort').onchange=render;
+$('work').onchange=e=>{work=e.target.value;localStorage.setItem('work',work);render()};
+render();
+map.fitBounds(L.latLngBounds(H.filter(h=>!h.sold).map(h=>[h.lat,h.lng]).concat(MRT.map(s=>[s[1],s[2]]))),{paddingTopLeft:[innerWidth>900?440:20,40],paddingBottomRight:[20,40]});
+if(innerWidth>900){sel=(H.find(h=>h.pin&&h.img)||H.find(h=>h.img&&!h.sold)).id;render()}
+})();
+</script></body></html>
