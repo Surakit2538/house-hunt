@@ -126,11 +126,11 @@ let D;
 try{D=await (await fetch('data.json',{cache:'no-cache'})).json()}catch(e){document.body.insertAdjacentHTML('beforeend','<div class="err">โหลดข้อมูลไม่สำเร็จ ลองรีเฟรชอีกครั้ง</div>');return}
 const day=D.updated.slice(0,10);
 $('upd').textContent='อัปเดต '+new Date(D.updated).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' น.';
-const LP=JSON.parse(localStorage.getItem('pins')||'{}');
+const LP=JSON.parse(localStorage.getItem('pins')||'{}'),LX=JSON.parse(localStorage.getItem('hides')||'{}');
 const H=D.houses.map(h=>{
  const n=MRT.map(s=>[s[0],km(h.lat,h.lng,s[1],s[2])]).sort((a,b)=>a[1]-b[1])[0];
  const top=Math.max(h.was||0,...h.hist.map(x=>x[1]));
- return {...h,mrt:n[0],mrtKm:Math.round(n[1]*10)/10,top,drop:h.price!=null&&top>h.price,isNew:h.found===day,sold:/ขายแล้ว/.test(h.status),pin:h.id in LP?LP[h.id]:h.pin};
+ return {...h,mrt:n[0],mrtKm:Math.round(n[1]*10)/10,top,drop:h.price!=null&&top>h.price,isNew:h.found===day,sold:/ขายแล้ว/.test(h.status),pin:h.id in LP?LP[h.id]:h.pin,hide:h.id in LX?LX[h.id]:!!h.hidden};
 });
 let work=localStorage.getItem('work')||'';
 $('work').innerHTML='<option value="">เลือกสถานี MRT สายสีน้ำเงิน</option>'+[...BRANCH,...LOOP.slice(1)].map(s=>`<option${s===work?' selected':''}>${s}</option>`).join('');
@@ -144,7 +144,7 @@ L.polyline(MRT.map(s=>[s[1],s[2]]),{color:'#4C86F0',weight:6,opacity:.9}).addTo(
 MRT.forEach(s=>L.marker([s[1],s[2]],{icon:L.divIcon({className:'',html:'<div class="st"></div><div class="stl">MRT '+s[0]+'</div>',iconSize:[0,0]}),keyboard:false}).addTo(G.mrt));
 POI.forEach(p=>L.marker([p[2],p[3]],{icon:L.divIcon({className:'',html:`<div class="poi">${p[0]==='shop'?ic.bag:ic.plus}</div>`,iconSize:[0,0]}),title:p[1]}).bindTooltip(p[1],{direction:'top',offset:[0,-14]}).addTo(G[p[0]]));
 
-const TABS=[['all','ยังขายอยู่',h=>!h.sold],['pin','ปักหมุด',h=>h.pin],['new','ใหม่วันนี้',h=>h.isNew],['drop','ราคาลด',h=>h.drop],['single','บ้านเดี่ยว',h=>h.type==='บ้านเดี่ยว'&&!h.sold],['first','มือ 1',null],['sold','อาจขายแล้ว',h=>h.sold]];
+const TABS=[['all','ยังขายอยู่',h=>!h.sold],['pin','ปักหมุด',h=>h.pin],['new','ใหม่วันนี้',h=>h.isNew],['drop','ราคาลด',h=>h.drop],['single','บ้านเดี่ยว',h=>h.type==='บ้านเดี่ยว'&&!h.sold],['first','มือ 1',null],['sold','อาจขายแล้ว',h=>h.sold]].map(x=>x[2]?[x[0],x[1],h=>!h.hide&&x[2](h)]:x).concat([['hidden','ตัดออกแล้ว',h=>h.hide]]);
 const big=n=>n==null?1e12:n;
 const sorters={mrt:(a,b)=>a.mrtKm-b.mrtKm,price:(a,b)=>big(a.price)-big(b.price),commute:(a,b)=>big((commute(a)||{}).total)-big((commute(b)||{}).total),new:(a,b)=>b.found.localeCompare(a.found)};
 const thumb=(src,alt,cls)=>`<div class="${cls}">${src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer">`:'<div class="no">ยังไม่มีรูป<br>เปิดดูในประกาศ</div>'}</div>`;
@@ -176,8 +176,8 @@ function sheet(){
  ${c?`<div class="cm"><div class="n">${c.total}<small> นาที</small></div><div class="bar"><i style="flex:${c.walk};background:#D8B878"></i><i style="flex:5;background:#5B6661"></i><i style="flex:${Math.max(c.ride,1)};background:#4C86F0"></i></div><div class="lg">ไปสถานี${esc(work)} โดยประมาณ · ถึง MRT ${esc(h.mrt)} ~${c.walk} นาที (${h.mrtKm} กม.) · รอรถ 5 · นั่ง ${c.s} สถานี ${c.ride} นาที</div></div>`:`<div class="cm"><div class="lg">MRT ${esc(h.mrt)} ห่าง ${h.mrtKm} กม. (เส้นตรง) · เลือกสถานีที่ทำงานด้านซ้ายเพื่อดูเวลาเดินทาง</div></div>`}
  <div class="hist"><svg viewBox="0 0 300 36" preserveAspectRatio="none" aria-label="ประวัติราคา"><polyline points="${pts}" fill="none" stroke="#D8B878" stroke-width="2"/></svg><span>${h.drop?'ราคาลดจาก '+fmtM(h.top):'ราคายังไม่เปลี่ยน'}<br>พบครั้งแรก ${esc(h.found)} · เช็กล่าสุด ${esc(h.checked)}</span></div>
  ${h.note?`<p class="nt">${esc(h.note)}</p>`:''}
- <div class="acts"><a class="btn s" href="${esc(h.url)}" target="_blank" rel="noopener">${ic.ext}ดูประกาศและรูปทั้งหมด</a><button class="btn" data-pin="${h.id}" aria-pressed="${h.pin}">${ic.star}${h.pin?'เลิกปักหมุด':'ปักหมุด'}</button></div>
- <p class="small">ปักหมุดในเว็บจะจำไว้ในเครื่องนี้ · ปักหมุดให้ทุกเครื่องเห็นได้ที่ <a href="${esc(D.sheet)}" target="_blank" rel="noopener" style="color:var(--gold)">Google Sheet</a>${h.geo==='ประมาณ'?' · ตำแหน่งบนแผนที่เป็นค่าประมาณ':''}</p></div>`;
+ <div class="acts"><a class="btn s" href="${esc(h.url)}" target="_blank" rel="noopener">${ic.ext}ดูประกาศและรูปทั้งหมด</a><button class="btn" data-pin="${h.id}" aria-pressed="${h.pin}">${ic.star}${h.pin?'เลิกปักหมุด':'ปักหมุด'}</button><button class="btn" data-hide="${h.id}" aria-pressed="${h.hide}">${ic.x}${h.hide?'เอากลับมาแสดง':'ตัดออก ไม่ต้องแสดง'}</button></div>
+ <p class="small">ปักหมุดและตัดออกในเว็บจะจำไว้ในเครื่องนี้ · ให้มีผลทุกเครื่องได้ที่ <a href="${esc(D.sheet)}" target="_blank" rel="noopener" style="color:var(--gold)">Google Sheet</a>${h.geo==='ประมาณ'?' · ตำแหน่งบนแผนที่เป็นค่าประมาณ':''}</p></div>`;
 }
 function choose(id,fly=true){
  sel=id;render();
@@ -186,18 +186,19 @@ function choose(id,fly=true){
  if(innerWidth<=900)$('sheet').scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-tab],[data-id],[data-close],[data-pin],[data-layer]');if(!t)return;
+ const t=e.target.closest('[data-tab],[data-id],[data-close],[data-pin],[data-hide],[data-layer]');if(!t)return;
  if(t.dataset.tab){tab=t.dataset.tab;render()}
  else if(t.dataset.id)choose(t.dataset.id);
  else if(t.hasAttribute('data-close')){sel=null;render()}
  else if(t.dataset.pin){const h=H.find(x=>x.id===t.dataset.pin);h.pin=!h.pin;LP[h.id]=h.pin;localStorage.setItem('pins',JSON.stringify(LP));render()}
+ else if(t.dataset.hide){const h=H.find(x=>x.id===t.dataset.hide);h.hide=!h.hide;LX[h.id]=h.hide;localStorage.setItem('hides',JSON.stringify(LX));sel=null;render()}
  else if(t.dataset.layer){const k=t.dataset.layer;layerOn[k]=!layerOn[k];layerOn[k]?G[k].addTo(map):map.removeLayer(G[k]);render()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel){sel=null;render()}});
 $('sort').onchange=render;
 $('work').onchange=e=>{work=e.target.value;localStorage.setItem('work',work);render()};
 render();
-map.fitBounds(L.latLngBounds(H.filter(h=>!h.sold).map(h=>[h.lat,h.lng]).concat(MRT.map(s=>[s[1],s[2]]))),{paddingTopLeft:[innerWidth>900?440:20,40],paddingBottomRight:[20,40]});
-if(innerWidth>900){sel=(H.find(h=>h.pin&&h.img)||H.find(h=>h.img&&!h.sold)).id;render()}
+map.fitBounds(L.latLngBounds(H.filter(h=>!h.sold&&!h.hide).map(h=>[h.lat,h.lng]).concat(MRT.map(s=>[s[1],s[2]]))),{paddingTopLeft:[innerWidth>900?440:20,40],paddingBottomRight:[20,40]});
+if(innerWidth>900){sel=(H.find(h=>h.pin&&h.img&&!h.hide)||H.find(h=>h.img&&!h.sold&&!h.hide)||{}).id;render()}
 })();
 </script></body></html>
