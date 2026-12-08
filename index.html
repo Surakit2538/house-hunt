@@ -147,7 +147,8 @@ POI.forEach(p=>L.marker([p[2],p[3]],{icon:L.divIcon({className:'',html:`<div cla
 const TABS=[['all','ยังขายอยู่',h=>!h.sold],['pin','ปักหมุด',h=>h.pin],['new','ใหม่วันนี้',h=>h.isNew],['drop','ราคาลด',h=>h.drop],['single','บ้านเดี่ยว',h=>h.type==='บ้านเดี่ยว'&&!h.sold],['first','มือ 1',null],['sold','อาจขายแล้ว',h=>h.sold]].map(x=>x[2]?[x[0],x[1],h=>!h.hide&&x[2](h)]:x).concat([['hidden','ตัดออกแล้ว',h=>h.hide]]);
 const big=n=>n==null?1e12:n;
 const sorters={mrt:(a,b)=>a.mrtKm-b.mrtKm,price:(a,b)=>big(a.price)-big(b.price),commute:(a,b)=>big((commute(a)||{}).total)-big((commute(b)||{}).total),new:(a,b)=>b.found.localeCompare(a.found)};
-const thumb=(src,alt,cls)=>`<div class="${cls}">${src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer">`:'<div class="no">ยังไม่มีรูป<br>เปิดดูในประกาศ</div>'}</div>`;
+const thumb=(src,alt,cls)=>`<div class="${cls}">${src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)">`:'<div class="no">ยังไม่มีรูป<br>เปิดดูในประกาศ</div>'}</div>`;
+function imgFail(i){const d=document.createElement('div');d.className='no';d.innerHTML='รูปโหลดไม่ได้<br>เปิดดูในประกาศ';i.replaceWith(d)}
 const tags=h=>[h.pin&&'<span class="tag y">ปักหมุด</span>',h.isNew&&'<span class="tag g">ใหม่วันนี้</span>',h.drop&&`<span class="tag o">ลด ${Math.round((1-h.price/h.top)*100)}%</span>`,h.sold&&'<span class="tag r">อาจขายแล้ว</span>',h.status==='ยังไม่ยืนยัน'&&'<span class="tag">ยังไม่ยืนยันสถานะ</span>',`<span class="tag">${esc(h.type)}</span>`,`<span class="tag">${esc(h.hand)}</span>`].filter(Boolean).join('');
 let tab='all',sel=null;
 
@@ -159,7 +160,7 @@ function render(){
  if(tab==='all'||tab==='first')html+='<div class="sec">โครงการใหม่ มือ 1</div>'+D.projects.map(p=>`<a class="it" href="${esc(p.url)}" target="_blank" rel="noopener">${thumb(p.img,p.name,'th')}<div><h3>${esc(p.name)}</h3><div class="tags"><span class="tag g">มือ 1</span><span class="tag">${esc(p.dev)}</span><span class="tag">${esc(p.status)}</span></div><div class="m">${esc(p.type)} · ${esc(p.area)} · ${esc(p.near)}</div><div class="p">เริ่ม ${fmtM(p.from)}${p.to?` – ${fmtM(p.to)}`:''}</div></div></a>`).join('');
  $('list').innerHTML=html||'<p class="empty">ยังไม่มีบ้านในหมวดนี้</p>';
  gH.clearLayers();
- rows.forEach(h=>L.marker([h.lat,h.lng],{icon:L.divIcon({className:'',html:`<div class="pp${h.id===sel?' on':''}${h.pin?' pin':''}${h.isNew?' new':''}${h.sold?' dim':''}">${h.img?`<img src="${esc(h.img)}" alt="" referrerpolicy="no-referrer">`:'<i></i>'}${h.price==null?'?':fmtM(h.price).replace(' ล้าน','ล.')}</div>`,iconSize:[0,0]}),title:h.name,zIndexOffset:h.id===sel?1000:0,riseOnHover:true}).on('click',()=>choose(h.id,false)).addTo(gH));
+ rows.forEach(h=>L.marker([h.lat,h.lng],{icon:L.divIcon({className:'',html:`<div class="pp${h.id===sel?' on':''}${h.pin?' pin':''}${h.isNew?' new':''}${h.sold?' dim':''}">${h.img?`<img src="${esc(h.img)}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createElement('i'))">`:'<i></i>'}${h.price==null?'?':fmtM(h.price).replace(' ล้าน','ล.')}</div>`,iconSize:[0,0]}),title:h.name,zIndexOffset:h.id===sel?1000:0,riseOnHover:true}).on('click',()=>choose(h.id,false)).addTo(gH));
  $('layers').innerHTML=[['mrt','MRT',ic.train],['shop','ห้าง/ตลาด',ic.bag],['hosp','โรงพยาบาล',ic.plus]].map(l=>`<button class="lt" aria-pressed="${layerOn[l[0]]}" data-layer="${l[0]}">${l[2]}${l[1]}</button>`).join('');
  sheet();
 }
@@ -169,7 +170,7 @@ function sheet(){
  el.hidden=false;
  const c=commute(h),hs=h.hist.length?h.hist:[[h.found,h.price]],vals=hs.map(x=>x[1]).filter(v=>v!=null),mx=Math.max(...vals),mn=Math.min(...vals);
  const pts=hs.length>1?hs.map((x,i)=>`${i/(hs.length-1)*300},${mx===mn?18:32-(x[1]-mn)/(mx-mn)*28}`).join(' '):'0,18 300,18';
- el.innerHTML=`<div class="gal">${h.img?`<img src="${esc(h.img)}" alt="${esc(h.name)}" referrerpolicy="no-referrer">`:'<div class="no">ยังไม่มีรูป · เปิดดูในประกาศ</div>'}</div>
+ el.innerHTML=`<div class="gal">${h.img?`<img src="${esc(h.img)}" alt="${esc(h.name)}" referrerpolicy="no-referrer" onerror="imgFail(this)">`:'<div class="no">ยังไม่มีรูป · เปิดดูในประกาศ</div>'}</div>
  <div class="sb"><button class="x" data-close aria-label="ปิด">${ic.x}</button><h2>${esc(h.name)}</h2><div class="loc">${esc(h.loc)} · ${esc(h.cond)}</div>
  <div class="price"><b>${h.price==null?'ไม่ระบุราคา':'฿'+h.price.toLocaleString('th-TH')}</b>${h.drop?`<s>฿${h.top.toLocaleString('th-TH')}</s>`:''}</div><div class="tags">${tags(h)}</div>
  <div class="kv"><div><b>${h.land??'–'}</b><span>ตร.ว.</span></div><div><b>${h.area??'–'}</b><span>ตร.ม.</span></div><div><b>${h.bed??'–'}</b><span>นอน</span></div><div><b>${h.bath??'–'}</b><span>น้ำ</span></div></div>
