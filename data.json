@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T07:05:22+07:00",
+ "updated": "2026-12-11T13:07:06+07:00",
  "sheet": "https://docs.google.com/spreadsheets/d/1boSJU5nc_TYHnZh1auTI-aPWJzwiFTDa2HtI9WxRLFE/edit",
  "houses": [
   {
@@ -218,7 +218,7 @@
    "id": "BK008",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-10",
+   "checked": "2026-12-11",
    "found": "2026-12-06",
    "type": "ทาวน์โฮม",
    "hand": "มือ 2",
@@ -288,14 +288,14 @@
    "name": "พฤกษาวิลล์ 29 เพชรเกษม 69",
    "price": 1990000,
    "was": null,
-   "land": null,
+   "land": 19.8,
    "area": 160,
    "bed": 3,
    "bath": 2,
    "loc": "ซ.เพชรเกษม 69 เขตหนองแขม",
    "url": "https://www.hipflat.co.th/ads/8e4a028n87a8hh7at0971hhe3u0h7h9l",
    "img": "",
-   "note": "ไม่มีเฟอร์นิเจอร์",
+   "note": "ไม่มีเฟอร์นิเจอร์. ที่ดิน 19.8 ตร.ว. สร้างปี 2011 (จากผลค้นหา Hipflat)",
    "lat": 13.69773,
    "lng": 100.37121,
    "geo": "โครงการ",
@@ -537,14 +537,14 @@
    "name": "ปริญญดา พุทธมณฑลสาย 2 (3 ห้องนอน)",
    "price": 9000000,
    "was": null,
-   "land": null,
-   "area": null,
+   "land": 102.3,
+   "area": 280,
    "bed": 3,
-   "bath": null,
+   "bath": 3,
    "loc": "พุทธมณฑลสาย 2 เขตบางแค",
    "url": "https://www.livinginsider.com/detail/house-for-sale-prinyada-phutthamonthon-2-3bedroom-3182739",
    "img": "",
-   "note": "ข้อมูลจากผลค้นหา (ราคา 9 ล้าน) Livinginsider บล็อกบอต ไม่ทราบที่ดิน/พื้นที่ใช้สอย/ห้องน้ำ/สภาพ ต้องเปิดเช็กเอง. พิกัดประมาณจากถนนพุทธมณฑลสาย 2 ไม่ใช่ตำแหน่งโครงการ",
+   "note": "หลังมุม 2 ชั้น ถ.บางแวก แถมบิวท์อินและแอร์ 3 เครื่อง (ข้อมูลจากผลค้นหา LivingInsider ซึ่งบล็อกบอต ยังไม่มีรูป). ประกาศระบุว่าห่าง MRT หลักสอง 8.3 กม. พิกัดเป็นค่าประมาณ ต้องเปิดเช็กเอง",
    "lat": 13.71909,
    "lng": 100.39942,
    "geo": "ประมาณ",
@@ -864,6 +864,37 @@
     ]
    ],
    "hidden": false
+  },
+  {
+   "id": "BK029",
+   "pin": false,
+   "status": "ยังขาย",
+   "checked": "2026-12-11",
+   "found": "2026-12-11",
+   "type": "ทาวน์โฮม",
+   "hand": "มือ 2",
+   "cond": "รีโนเวทใหม่",
+   "name": "บ้านแฝด/ทาวน์โฮม 2 ชั้น เพชรเกษม 81",
+   "loc": "ซ.เพชรเกษม 81 แขวงหนองแขม เขตหนองแขม",
+   "note": "หัวข้อเขียนบ้านแฝด แต่รายละเอียดระบุบ้านทาวน์โฮม 2 ชั้น จอดรถ 1 คัน. ประกาศอ้างว่าห่าง MRT หลักสองประมาณ 1 กม. แต่ซอยเพชรเกษม 81 (ถ.มาเจริญ) อยู่ห่างราว 8 กม. ต้องเช็กระยะ. ผู้ขายลงประกาศซ้ำหลายรายการ. พิกัดประมาณจากถนนมาเจริญ ไม่ใช่ตำแหน่งบ้านจริง",
+   "price": 2190000,
+   "was": null,
+   "land": 16.7,
+   "area": 100,
+   "bed": 3,
+   "bath": 2,
+   "url": "https://www.ennxo.com/product/1239387",
+   "img": "https://cdn.media.ennxo.com/uploads/products/og/a39955fabd508f26e4c7fcb02a1a722e.jpg",
+   "lat": 13.69113,
+   "lng": 100.3421,
+   "geo": "ประมาณ",
+   "hist": [
+    [
+     "2026-12-11",
+     2190000
+    ]
+   ],
+   "hidden": false
   }
  ],
  "projects": [
@@ -918,6 +949,19 @@
    "status": "ต้องเช็ก",
    "img": "",
    "url": "https://zmyhome.com/project/house/marker/ShoppingMall/1/2336"
+  },
+  {
+   "name": "The Mirth Lite เพชรเกษม 63",
+   "dev": "อัคร บ้านและที่ดิน (AKRA)",
+   "type": "ทาวน์โฮม 3 ชั้น",
+   "from": 4090000,
+   "to": null,
+   "area": "ไม่ระบุ (มีห้องนอนใหญ่ชั้นบน 40 ตร.ม.)",
+   "bed": "3–4",
+   "near": "ซ.เพชรเกษม 63 ห่าง MRT หลักสองประมาณ 2.1 กม.",
+   "status": "เปิดขาย",
+   "img": "https://akralandandhouse.com/wp-content/uploads/2026/05/Banner-2.webp",
+   "url": "https://akralandandhouse.com/property/themirthlite_phetkasem63/"
   }
  ]
 }
