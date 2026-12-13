@@ -1560,7 +1560,10 @@
    "near": "MRT หลักสอง ประมาณ 1.5 กม.",
    "status": "เปิดขาย",
    "img": "https://www.apthai.com/images/production/ylHZe4or1AtVOpbFH9oyf4cFEXhfgK-metad0FzeWZnMkJacmM2UFZFemxkOVMtMTc4MjE4MTkzMzgzMjE3ODIxODE5MzM4MzIuanBn-.webp",
-   "url": "https://www.apthai.com/th/single-detached-house/centro-petchkasem-bangkae"
+   "url": "https://www.apthai.com/th/single-detached-house/centro-petchkasem-bangkae",
+   "lat": 13.707836,
+   "lng": 100.403382,
+   "geo": "โครงการ"
   },
   {
    "name": "CENTRO เพชรเกษม 69",
@@ -1573,7 +1576,10 @@
    "near": "MRT หลักสอง ประมาณ 9 กม.",
    "status": "เปิดขาย",
    "img": "https://www.apthai.com/images/production/gBmniiWdWlxF987KSjysZ9UbXHEEaJ-metaTTdsUkJkeHFnODJRWUdOZktjYjUtMTc2MzcyMjA0NTgyNjE3NjM3MjIwNDU4MjYuanBn-.jpg",
-   "url": "https://www.apthai.com/th/single-detached-house/centro-petchkasem-69"
+   "url": "https://www.apthai.com/th/single-detached-house/centro-petchkasem-69",
+   "lat": 13.688579,
+   "lng": 100.35305,
+   "geo": "โครงการ"
   },
   {
    "name": "MODEN เพชรเกษม 81",
@@ -1586,7 +1592,10 @@
    "near": "MRT หลักสอง ประมาณ 12 กม.",
    "status": "เปิดขาย",
    "img": "https://www.apthai.com/images/production/rZQ2bHAo5FcLPOF5iEdO6ZnF5apgmI-metadUVRaHlzcFp4T3RXYUZqZFllR04tMTc2MzcyMTg4NzE2MzE3NjM3MjE4ODcxNjMuanBn-.jpg",
-   "url": "https://www.apthai.com/th/single-detached-house/moden-petchkasem-81"
+   "url": "https://www.apthai.com/th/single-detached-house/moden-petchkasem-81",
+   "lat": 13.683188,
+   "lng": 100.334563,
+   "geo": "โครงการ"
   },
   {
    "name": "บ้านกลางเมือง สาทร-กัลปพฤกษ์",
@@ -1599,7 +1608,10 @@
    "near": "ต้องเช็กระยะ",
    "status": "ต้องเช็ก",
    "img": "",
-   "url": "https://zmyhome.com/project/house/marker/ShoppingMall/1/2336"
+   "url": "https://zmyhome.com/project/house/marker/ShoppingMall/1/2336",
+   "lat": null,
+   "lng": null,
+   "geo": ""
   },
   {
    "name": "The Mirth Lite เพชรเกษม 63",
@@ -1612,7 +1624,10 @@
    "near": "ซ.เพชรเกษม 63 ห่าง MRT หลักสองประมาณ 2.1 กม.",
    "status": "เปิดขาย",
    "img": "https://akralandandhouse.com/wp-content/uploads/2026/05/Banner-2.webp",
-   "url": "https://akralandandhouse.com/property/themirthlite_phetkasem63/"
+   "url": "https://akralandandhouse.com/property/themirthlite_phetkasem63/",
+   "lat": 13.70631,
+   "lng": 100.39107,
+   "geo": "ซอย"
   },
   {
    "name": "Sol Midtown เพชรเกษม–สาทร",
@@ -1625,7 +1640,10 @@
    "near": "MRT เพชรเกษม 48 ประมาณ 1.6 กม. (เส้นตรง)",
    "status": "ต้องเช็ก",
    "img": "https://cdn.fazwaz.com/nw/VnYIs8tAiPNwfhTKnBgmgO6Rxrc/0x0/project/155016/6d725b9259223488243d049b92856d02.png",
-   "url": "https://www.samuitimes.com/projects/thailand/bangkok/phasi-charoen/bang-duan/sol-midtown-petchkasemsathorn"
+   "url": "https://www.samuitimes.com/projects/thailand/bangkok/phasi-charoen/bang-duan/sol-midtown-petchkasemsathorn",
+   "lat": 13.725856,
+   "lng": 100.435423,
+   "geo": "โครงการ"
   }
  ]
 }

@@ -16,7 +16,7 @@
   - `url`, `img` (URL รูปหลัก หรือ "")
   - `lat`, `lng`, `geo` (โครงการ / ซอย / ประมาณ)
   - `hist`: `[["YYYY-MM-DD", ราคา], ...]` เพิ่มแถวใหม่เฉพาะวันที่ราคาเปลี่ยน
-- `projects[]`: โครงการใหม่มือ 1: `name, dev, type, from, to, area, bed, near, status, img, url`
+- `projects[]`: โครงการใหม่มือ 1: `name, dev, type, from, to, area, bed, near, status, img, url, lat, lng, geo` (`lat`/`lng` เป็นตัวเลขหรือ null ถ้ายังไม่รู้ตำแหน่ง; null = ไม่มีหมุดบนแผนที่)
 
 หน้าเว็บคำนวณเองว่าบ้านไหนใกล้สถานีไหน ใหม่วันนี้ (`found` = วันของ `updated`) และราคาลด (`was` หรือ `hist` สูงกว่า `price`)
 

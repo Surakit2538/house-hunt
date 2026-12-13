@@ -22,6 +22,9 @@ img{display:block}button,select{font:inherit;color:inherit}
 .pp.on{background:var(--gold);color:#141C19;transform:translate(-50%,-50%) scale(1.15)}.pp.on::after{color:#141C19}
 .pp.new{position:relative}.pp.new::before{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid #141C19}
 .pp.dim{opacity:.45;border-color:var(--mute)}
+.pp.pj{border-color:var(--ok)}.pp.pj.on{background:var(--ok)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#141C19;color:var(--ink);border:1px solid var(--line)}
+.pop{font:13px/1.5 'IBM Plex Sans Thai',sans-serif;min-width:180px}.pop b{display:block;font-size:14px}.pop a{color:var(--gold)}
 .st{width:14px;height:14px;border-radius:50%;background:var(--ink);border:4px solid var(--mrt);transform:translate(-50%,-50%)}
 .stl{color:#9DBBF7;font-size:12px;font-weight:600;white-space:nowrap;transform:translate(-50%,6px);text-shadow:0 1px 3px #000;width:max-content}
 .poi{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1E2622;border:1px solid #4A5650;color:#C9D2CD;transform:translate(-50%,-50%)}
@@ -81,8 +84,9 @@ img{display:block}button,select{font:inherit;color:inherit}
  html,body{height:auto}body{overflow:auto}.app{height:auto;display:flex;flex-direction:column}
  #map{position:relative;height:56vh;order:1}
  .layers{top:10px;right:10px;left:10px;max-width:none;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}
- .sheet{position:relative;inset:auto;width:auto;max-height:none;margin:-28px 10px 0;order:2;grid-template-columns:1fr}
- .gal img{min-height:200px;height:220px}
+ /* fixed bottom sheet: opening a house must not move the page under the finger */
+ .sheet{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:80vh;border-radius:22px 22px 0 0;grid-template-columns:1fr;z-index:1000;overscroll-behavior:contain}
+ .gal img{min-height:160px;height:190px}
  .panel{position:relative;inset:auto;width:auto;margin:12px 10px 20px;order:3;backdrop-filter:none}
  .list{overflow:visible}
 }
@@ -153,16 +157,18 @@ const sorters={mrt:(a,b)=>a.mrtKm-b.mrtKm,price:(a,b)=>big(a.price)-big(b.price)
 const thumb=(src,alt,cls)=>`<div class="${cls}">${src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)">`:'<div class="no">ยังไม่มีรูป<br>เปิดดูในประกาศ</div>'}</div>`;
 function imgFail(i){const d=document.createElement('div');d.className='no';d.innerHTML='รูปโหลดไม่ได้<br>เปิดดูในประกาศ';i.replaceWith(d)}
 const tags=h=>[h.pin&&'<span class="tag y">ปักหมุด</span>',h.isNew&&'<span class="tag g">ใหม่วันนี้</span>',h.drop&&`<span class="tag o">ลด ${Math.round((1-h.price/h.top)*100)}%</span>`,h.sold&&'<span class="tag r">อาจขายแล้ว</span>',h.status==='ยังไม่ยืนยัน'&&'<span class="tag">ยังไม่ยืนยันสถานะ</span>',`<span class="tag">${esc(h.type)}</span>`,`<span class="tag">${esc(h.hand)}</span>`].filter(Boolean).join('');
-let tab='all',sel=null;
+let tab='all',sel=null,selP=null,PM=[];
 
 function render(){
  const t=TABS.find(x=>x[0]===tab),rows=t[2]?H.filter(t[2]).sort(sorters[$('sort').value]):[];
  $('tabs').innerHTML=TABS.map(x=>`<button class="tab${x[0]===tab?' on':''}" role="tab" aria-selected="${x[0]===tab}" data-tab="${x[0]}">${x[1]} <em>${x[2]?H.filter(x[2]).length:D.projects.length}</em></button>`).join('');
  $('count').textContent=t[2]?`${rows.length} หลัง`:`${D.projects.length} โครงการ`;
  let html=rows.map(h=>{const c=commute(h);return `<button class="it${h.id===sel?' on':''}${h.sold?' dim':''}" data-id="${h.id}">${thumb(h.img,h.name,'th')}<div><h3>${esc(h.name)}</h3><div class="tags">${tags(h)}</div><div class="m">${h.land?h.land+' ตร.ว. · ':''}${h.bed?h.bed+' นอน · ':''}MRT ${esc(h.mrt)} ${h.mrtKm} กม.${c?` · ${c.total} นาที`:''}</div><div class="p">${fmtM(h.price)}${h.drop?`<s>${fmtM(h.top)}</s>`:''}</div></div></button>`}).join('');
- if(tab==='all'||tab==='first')html+='<div class="sec">โครงการใหม่ มือ 1</div>'+D.projects.map(p=>`<a class="it" href="${esc(p.url)}" target="_blank" rel="noopener">${thumb(p.img,p.name,'th')}<div><h3>${esc(p.name)}</h3><div class="tags"><span class="tag g">มือ 1</span><span class="tag">${esc(p.dev)}</span><span class="tag">${esc(p.status)}</span></div><div class="m">${esc(p.type)} · ${esc(p.area)} · ${esc(p.near)}</div><div class="p">เริ่ม ${fmtM(p.from)}${p.to?` – ${fmtM(p.to)}`:''}</div></div></a>`).join('');
+ const showP=tab==='all'||tab==='first';
+ if(showP)html+='<div class="sec">โครงการใหม่ มือ 1</div>'+D.projects.map((p,i)=>`<button class="it${i===selP?' on':''}" data-proj="${i}">${thumb(p.img,p.name,'th')}<div><h3>${esc(p.name)}</h3><div class="tags"><span class="tag g">มือ 1</span><span class="tag">${esc(p.dev)}</span><span class="tag">${esc(p.status)}</span>${p.lat==null?'<span class="tag o">ยังไม่มีหมุด</span>':''}</div><div class="m">${esc(p.type)} · ${esc(p.area)} · ${esc(p.near)}</div><div class="p">เริ่ม ${fmtM(p.from)}${p.to?` – ${fmtM(p.to)}`:''}</div></div></button>`).join('');
  $('list').innerHTML=html||'<p class="empty">ยังไม่มีบ้านในหมวดนี้</p>';
- gH.clearLayers();
+ gH.clearLayers();PM=[];
+ if(showP)D.projects.forEach((p,i)=>{if(p.lat==null)return;PM[i]=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:`<div class="pp pj${i===selP?' on':''}">${p.img?`<img src="${esc(p.img)}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createElement('i'))">`:'<i></i>'}มือ 1 · ${fmtM(p.from).replace(' ล้าน','ล.')}</div>`,iconSize:[0,0]}),title:p.name,zIndexOffset:i===selP?1000:0,riseOnHover:true}).bindPopup(`<div class="pop"><b>${esc(p.name)}</b>${esc(p.dev)} · ${esc(p.status)}<br>${esc(p.near)}${p.geo==='ซอย'?'<br>หมุดเป็นปากซอย ตำแหน่งโดยประมาณ':''}<br><a href="${esc(p.url)}" target="_blank" rel="noopener">เปิดเว็บโครงการ ↗</a></div>`).on('click',()=>{selP=i;sel=null;render();PM[i].openPopup()}).addTo(gH)});
  rows.forEach(h=>L.marker([h.lat,h.lng],{icon:L.divIcon({className:'',html:`<div class="pp${h.id===sel?' on':''}${h.pin?' pin':''}${h.isNew?' new':''}${h.sold?' dim':''}">${h.img?`<img src="${esc(h.img)}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createElement('i'))">`:'<i></i>'}${h.price==null?'?':fmtM(h.price).replace(' ล้าน','ล.')}</div>`,iconSize:[0,0]}),title:h.name,zIndexOffset:h.id===sel?1000:0,riseOnHover:true}).on('click',()=>choose(h.id,false)).addTo(gH));
  $('layers').innerHTML=[['mrt','MRT',ic.train],['shop','ห้าง/ตลาด',ic.bag],['hosp','โรงพยาบาล',ic.plus]].map(l=>`<button class="lt" aria-pressed="${layerOn[l[0]]}" data-layer="${l[0]}">${l[2]}${l[1]}</button>`).join('');
  sheet();
@@ -184,15 +190,23 @@ function sheet(){
  <p class="small">ปักหมุดและตัดออกในเว็บจะจำไว้ในเครื่องนี้ · ให้มีผลทุกเครื่องได้ที่ <a href="${esc(D.sheet)}" target="_blank" rel="noopener" style="color:var(--gold)">Google Sheet</a>${h.geo==='ประมาณ'?' · ตำแหน่งบนแผนที่เป็นค่าประมาณ':''}</p></div>`;
 }
 function choose(id,fly=true){
- sel=id;render();
+ sel=id;selP=null;render();
  const h=H.find(x=>x.id===id);
  if(fly)map.flyTo([h.lat,h.lng],15,{duration:.6});
- if(innerWidth<=900)$('sheet').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function chooseProj(i){
+ const p=D.projects[i];
+ if(p.lat==null){open(p.url,'_blank','noopener');return}
+ selP=i;sel=null;render();
+ // on phones the map sits above the list, so bring it into view to show the pin
+ if(innerWidth<=900)$('map').scrollIntoView({behavior:'smooth',block:'start'});
+ map.flyTo([p.lat,p.lng],15,{duration:.6});map.once('moveend',()=>PM[i]&&PM[i].openPopup());
 }
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-tab],[data-id],[data-close],[data-pin],[data-hide],[data-layer]');if(!t)return;
+ const t=e.target.closest('[data-tab],[data-id],[data-proj],[data-close],[data-pin],[data-hide],[data-layer]');if(!t)return;
  if(t.dataset.tab){tab=t.dataset.tab;render()}
  else if(t.dataset.id)choose(t.dataset.id);
+ else if(t.dataset.proj)chooseProj(+t.dataset.proj);
  else if(t.hasAttribute('data-close')){sel=null;render()}
  else if(t.dataset.pin){const h=H.find(x=>x.id===t.dataset.pin);h.pin=!h.pin;LP[h.id]=h.pin;localStorage.setItem('pins',JSON.stringify(LP));render()}
  else if(t.dataset.hide){const h=H.find(x=>x.id===t.dataset.hide);h.hide=!h.hide;LX[h.id]=h.hide;localStorage.setItem('hides',JSON.stringify(LX));if(SYNC)fetch(SYNC+'?id='+encodeURIComponent(h.id)+'&hide='+(h.hide?1:0),{mode:'no-cors'}).catch(()=>{});sel=null;render()}
