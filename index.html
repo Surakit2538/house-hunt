@@ -137,7 +137,7 @@ const H=D.houses.map(h=>{
  return {...h,mrt:n[0],mrtKm:Math.round(n[1]*10)/10,top,drop:h.price!=null&&top>h.price,isNew:h.found===day,sold:/ขายแล้ว/.test(h.status),pin:h.id in LP?LP[h.id]:h.pin,hide:h.id in LX?LX[h.id]:!!h.hidden};
 });
 // Shared hide list from the Google Sheet (column Y), see sheet-sync.gs. Empty = this device only.
-const SYNC='';
+const SYNC='https://script.google.com/macros/s/AKfycbxzWjk8ExmkshzLWtDdglUUjsIRNrotvyn55StueTyBRBvda6lV2e0tsZjm43fvm1R5/exec';
 if(SYNC){try{const r=await (await fetch(SYNC,{cache:'no-cache'})).json();const X=new Set(r.hidden||[]);H.forEach(h=>{h.hide=X.has(h.id);delete LX[h.id]});localStorage.setItem('hides',JSON.stringify(LX))}catch(e){}}
 let work=localStorage.getItem('work')||'';
 $('work').innerHTML='<option value="">เลือกสถานี MRT สายสีน้ำเงิน</option>'+[...BRANCH,...LOOP.slice(1)].map(s=>`<option${s===work?' selected':''}>${s}</option>`).join('');
@@ -187,7 +187,7 @@ function sheet(){
  <div class="hist"><svg viewBox="0 0 300 36" preserveAspectRatio="none" aria-label="ประวัติราคา"><polyline points="${pts}" fill="none" stroke="#D8B878" stroke-width="2"/></svg><span>${h.drop?'ราคาลดจาก '+fmtM(h.top):'ราคายังไม่เปลี่ยน'}<br>พบครั้งแรก ${esc(h.found)} · เช็กล่าสุด ${esc(h.checked)}</span></div>
  ${h.note?`<p class="nt">${esc(h.note)}</p>`:''}
  <div class="acts"><a class="btn s" href="${esc(h.url)}" target="_blank" rel="noopener">${ic.ext}ดูประกาศและรูปทั้งหมด</a><button class="btn" data-pin="${h.id}" aria-pressed="${h.pin}">${ic.star}${h.pin?'เลิกปักหมุด':'ปักหมุด'}</button><button class="btn" data-hide="${h.id}" aria-pressed="${h.hide}">${ic.x}${h.hide?'เอากลับมาแสดง':'ตัดออก ไม่ต้องแสดง'}</button></div>
- <p class="small">ปักหมุดและตัดออกในเว็บจะจำไว้ในเครื่องนี้ · ให้มีผลทุกเครื่องได้ที่ <a href="${esc(D.sheet)}" target="_blank" rel="noopener" style="color:var(--gold)">Google Sheet</a>${h.geo==='ประมาณ'?' · ตำแหน่งบนแผนที่เป็นค่าประมาณ':''}</p></div>`;
+ <p class="small">${SYNC?'ตัดออกมีผลทุกเครื่อง (ติ๊กคอลัมน์ Y ใน Sheet) · ปักหมุดจำไว้ในเครื่องนี้ · ปักหมุดให้ทุกเครื่องได้ที่':'ปักหมุดและตัดออกในเว็บจะจำไว้ในเครื่องนี้ · ให้มีผลทุกเครื่องได้ที่'} <a href="${esc(D.sheet)}" target="_blank" rel="noopener" style="color:var(--gold)">Google Sheet</a>${h.geo==='ประมาณ'?' · ตำแหน่งบนแผนที่เป็นค่าประมาณ':''}</p></div>`;
 }
 function choose(id,fly=true){
  sel=id;selP=null;render();
