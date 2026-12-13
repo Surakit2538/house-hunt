@@ -132,6 +132,9 @@ const H=D.houses.map(h=>{
  const top=Math.max(h.was||0,...h.hist.map(x=>x[1]));
  return {...h,mrt:n[0],mrtKm:Math.round(n[1]*10)/10,top,drop:h.price!=null&&top>h.price,isNew:h.found===day,sold:/ขายแล้ว/.test(h.status),pin:h.id in LP?LP[h.id]:h.pin,hide:h.id in LX?LX[h.id]:!!h.hidden};
 });
+// Shared hide list from the Google Sheet (column Y), see sheet-sync.gs. Empty = this device only.
+const SYNC='';
+if(SYNC){try{const r=await (await fetch(SYNC,{cache:'no-cache'})).json();const X=new Set(r.hidden||[]);H.forEach(h=>{h.hide=X.has(h.id);delete LX[h.id]});localStorage.setItem('hides',JSON.stringify(LX))}catch(e){}}
 let work=localStorage.getItem('work')||'';
 $('work').innerHTML='<option value="">เลือกสถานี MRT สายสีน้ำเงิน</option>'+[...BRANCH,...LOOP.slice(1)].map(s=>`<option${s===work?' selected':''}>${s}</option>`).join('');
 const commute=h=>{if(!work)return null;const s=stops(h.mrt,work);if(s==null)return null;const walk=Math.round(h.mrtKm*1.3*12),ride=Math.round(s*2.3);return {walk,ride,s,total:walk+5+ride}};
@@ -192,7 +195,7 @@ document.addEventListener('click',e=>{
  else if(t.dataset.id)choose(t.dataset.id);
  else if(t.hasAttribute('data-close')){sel=null;render()}
  else if(t.dataset.pin){const h=H.find(x=>x.id===t.dataset.pin);h.pin=!h.pin;LP[h.id]=h.pin;localStorage.setItem('pins',JSON.stringify(LP));render()}
- else if(t.dataset.hide){const h=H.find(x=>x.id===t.dataset.hide);h.hide=!h.hide;LX[h.id]=h.hide;localStorage.setItem('hides',JSON.stringify(LX));sel=null;render()}
+ else if(t.dataset.hide){const h=H.find(x=>x.id===t.dataset.hide);h.hide=!h.hide;LX[h.id]=h.hide;localStorage.setItem('hides',JSON.stringify(LX));if(SYNC)fetch(SYNC+'?id='+encodeURIComponent(h.id)+'&hide='+(h.hide?1:0),{mode:'no-cors'}).catch(()=>{});sel=null;render()}
  else if(t.dataset.layer){const k=t.dataset.layer;layerOn[k]=!layerOn[k];layerOn[k]?G[k].addTo(map):map.removeLayer(G[k]);render()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel){sel=null;render()}});
