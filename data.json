@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T07:05:25+07:00",
+ "updated": "2026-12-13T13:01:46+07:00",
  "sheet": "https://docs.google.com/spreadsheets/d/1boSJU5nc_TYHnZh1auTI-aPWJzwiFTDa2HtI9WxRLFE/edit",
  "houses": [
   {
@@ -1205,6 +1205,285 @@
     ]
    ],
    "hidden": false
+  },
+  {
+   "id": "BK040",
+   "pin": false,
+   "status": "ยังขาย",
+   "checked": "2026-12-13",
+   "found": "2026-12-13",
+   "type": "บ้านเดี่ยว",
+   "hand": "มือ 2 (NPA SAM)",
+   "cond": "ไม่ระบุ (NPA อาจต้องซ่อม)",
+   "name": "ซีรีน กัลปพฤกษ์ บ้านเดี่ยว 2 ชั้น หลังมุม (SAM HL0927)",
+   "price": 9499000,
+   "was": null,
+   "land": 59.9,
+   "area": null,
+   "bed": null,
+   "bath": null,
+   "loc": "18/39 ซ.6 หมู่บ้านซีรีน กัลปพฤกษ์ ถ.กัลปพฤกษ์ แขวงบางแค เขตบางแค",
+   "url": "https://www.sam.or.th/site/npa/detail.php?id=23781",
+   "img": "https://www.sam.or.th/site/images/npa/23781/20261007110124_HL0927P4_69.jpg",
+   "note": "ทรัพย์ NPA ขายโดย SAM (บสส.) แบบซื้อตรง ขายตามสภาพ อาจต้องซ่อม ต้องเข้าไปดูบ้านเอง. รหัส HL0927 ที่ดินติดถนน 2 ด้าน. SAM แจ้งว่ามีผู้ใช้ประโยชน์ในทรัพย์สิน ผู้ซื้อต้องเจรจา/ดำเนินการเอง. SAM ไม่ระบุพื้นที่ใช้สอยและจำนวนห้อง. พิกัดห่าง MRT หลักสองราว 2.8 กม. (เส้นตรง).",
+   "lat": 13.686378,
+   "lng": 100.414083,
+   "geo": "โครงการ",
+   "hist": [
+    [
+     "2026-12-13",
+     9499000
+    ]
+   ],
+   "hidden": false
+  },
+  {
+   "id": "BK041",
+   "pin": false,
+   "status": "ยังขาย",
+   "checked": "2026-12-13",
+   "found": "2026-12-13",
+   "type": "บ้านเดี่ยว",
+   "hand": "มือ 2 (NPA SAM)",
+   "cond": "ไม่ระบุ (NPA อาจต้องซ่อม)",
+   "name": "หลักสองนิเวศน์ บ้านเดี่ยว 2 ชั้น 146 ตร.ว. (SAM 8Z5735)",
+   "price": 9053000,
+   "was": null,
+   "land": 146.1,
+   "area": null,
+   "bed": 9,
+   "bath": 6,
+   "loc": "56/386, 56/393 ถ.เพชรเกษม 63/2 แยก 18 หมู่บ้านหลักสองนิเวศน์ แขวงหลักสอง เขตบางแค",
+   "url": "https://www.sam.or.th/site/npa/detail.php?id=13037",
+   "img": "https://www.sam.or.th/site/images/npa/13037/20250310144102_P1_67.jpg",
+   "note": "ทรัพย์ NPA ขายโดย SAM (บสส.) แบบซื้อตรง ขายตามสภาพ อาจต้องซ่อม ต้องเข้าไปดูบ้านเอง. รหัส 8Z5735 ที่ดิน 2 แปลงติดกัน (1 งาน 46.1 ตร.ว.) 2 เลขที่ แต่สร้างเป็นอาคารหลังเดียวกัน 9 นอน 6 น้ำ (ตาม SAM). ไม่ระบุพื้นที่ใช้สอย. พิกัดห่าง MRT หลักสองราว 2.5 กม. (เส้นตรง).",
+   "lat": 13.7051,
+   "lng": 100.38691,
+   "geo": "โครงการ",
+   "hist": [
+    [
+     "2026-12-13",
+     9053000
+    ]
+   ],
+   "hidden": false
+  },
+  {
+   "id": "BK042",
+   "pin": false,
+   "status": "ยังขาย",
+   "checked": "2026-12-13",
+   "found": "2026-12-13",
+   "type": "บ้านเดี่ยว",
+   "hand": "มือ 2 (NPA SAM)",
+   "cond": "ไม่ระบุ (NPA อาจต้องซ่อม)",
+   "name": "เมอริโต้ เพชรเกษม 63 บ้านเดี่ยว 2 ชั้น (SAM 3A2011)",
+   "price": 5370000,
+   "was": null,
+   "land": 73.1,
+   "area": null,
+   "bed": 3,
+   "bath": 3,
+   "loc": "1511/53 ซ.3 หมู่บ้านเมอริโต้ ถ.เพชรเกษม แขวงหลักสอง เขตบางแค",
+   "url": "https://www.sam.or.th/site/npa/detail.php?id=20405",
+   "img": "https://www.sam.or.th/site/images/npa/20405/20250618103639_3A2011P3_68.jpg",
+   "note": "ทรัพย์ NPA ขายโดย SAM (บสส.) แบบซื้อตรง ขายตามสภาพ อาจต้องซ่อม ต้องเข้าไปดูบ้านเอง. รหัส 3A2011 ที่ดินรูปหลายเหลี่ยม ติดลำกระโดงด้านหลัง ค่าส่วนกลางราว 8,400 บาท/ปี (ข้อมูล พ.ค. 67). ไม่ระบุพื้นที่ใช้สอย. พิกัดห่าง MRT หลักสองราว 3.0 กม. (เส้นตรง).",
+   "lat": 13.694431,
+   "lng": 100.387391,
+   "geo": "โครงการ",
+   "hist": [
+    [
+     "2026-12-13",
+     5370000
+    ]
+   ],
+   "hidden": false
+  },
+  {
+   "id": "BK043",
+   "pin": false,
+   "status": "ยังขาย",
+   "checked": "2026-12-13",
+   "found": "2026-12-13",
+   "type": "บ้านเดี่ยว",
+   "hand": "มือ 2 (NPA SAM)",
+   "cond": "ไม่ระบุ (NPA อาจต้องซ่อม)",
+   "name": "ศุภาลัย ออร์คิด ปาร์ค 2 บ้านเดี่ยว 2 ชั้น (SAM HL0470)",
+   "price": 5459000,
+   "was": null,
+   "land": 81.4,
+   "area": null,
+   "bed": null,
+   "bath": null,
+   "loc": "59/320 ซ.คัทลียา 4/5 ถ.บางแวก แขวงคลองขวาง เขตภาษีเจริญ",
+   "url": "https://www.sam.or.th/site/npa/detail.php?id=23764",
+   "img": "https://www.sam.or.th/site/images/npa/23764/20261009114347_HL0470P1_69.jpg",
+   "note": "ทรัพย์ NPA ขายโดย SAM (บสส.) แบบซื้อตรง ขายตามสภาพ อาจต้องซ่อม ต้องเข้าไปดูบ้านเอง. รหัส HL0470 ที่ดินรูปคางหมู หน้ากว้างติดถนนแค่ราว 4 ม. ด้านหลังติดลำรางสาธารณะ. SAM ไม่ระบุพื้นที่ใช้สอยและจำนวนห้อง. พิกัดห่าง MRT บางแคราว 2.9 กม. (เส้นตรง).",
+   "lat": 13.737806,
+   "lng": 100.415694,
+   "geo": "โครงการ",
+   "hist": [
+    [
+     "2026-12-13",
+     5459000
+    ]
+   ],
+   "hidden": false
+  },
+  {
+   "id": "BK044",
+   "pin": false,
+   "status": "ยังขาย",
+   "checked": "2026-12-13",
+   "found": "2026-12-13",
+   "type": "บ้านเดี่ยว",
+   "hand": "มือ 2 (NPA SAM)",
+   "cond": "ไม่ระบุ (NPA อาจต้องซ่อม)",
+   "name": "บ้านพรรณิการ์ บ้านเดี่ยว 2 ชั้น (SAM HL1040)",
+   "price": 4735000,
+   "was": null,
+   "land": 51.6,
+   "area": null,
+   "bed": null,
+   "bath": null,
+   "loc": "126/28 ซ.7 หมู่บ้านพรรณิการ์ ถ.บางแวก แขวงบางไผ่ เขตภาษีเจริญ",
+   "url": "https://www.sam.or.th/site/npa/detail.php?id=23774",
+   "img": "https://www.sam.or.th/site/images/npa/23774/20261009105403_HL1040P3_69.jpg",
+   "note": "ทรัพย์ NPA ขายโดย SAM (บสส.) แบบซื้อตรง ขายตามสภาพ อาจต้องซ่อม ต้องเข้าไปดูบ้านเอง. รหัส HL1040. SAM แจ้งว่ามีผู้ใช้ประโยชน์ในทรัพย์สิน ผู้ซื้อต้องเจรจา/ดำเนินการเอง. SAM ไม่ระบุพื้นที่ใช้สอยและจำนวนห้อง. พิกัดห่าง MRT หลักสองราว 3.4 กม. (เส้นตรง).",
+   "lat": 13.742062,
+   "lng": 100.409482,
+   "geo": "โครงการ",
+   "hist": [
+    [
+     "2026-12-13",
+     4735000
+    ]
+   ],
+   "hidden": false
+  },
+  {
+   "id": "BK045",
+   "pin": false,
+   "status": "ยังขาย",
+   "checked": "2026-12-13",
+   "found": "2026-12-13",
+   "type": "ทาวน์โฮม",
+   "hand": "มือ 2 (NPA SAM)",
+   "cond": "ไม่ระบุ (NPA อาจต้องซ่อม)",
+   "name": "พฤกษาวิลล์ 42 ทาวน์เฮ้าส์ 2 ชั้น 38 ตร.ว. (SAM 3A0729)",
+   "price": 3517000,
+   "was": null,
+   "land": 38.1,
+   "area": null,
+   "bed": 3,
+   "bath": 2,
+   "loc": "599/13 ซ.1 หมู่บ้านพฤกษาวิลล์ 42 ถ.เทอดไท แขวงบางหว้า เขตภาษีเจริญ",
+   "url": "https://www.sam.or.th/site/npa/detail.php?id=18735",
+   "img": "https://www.sam.or.th/site/images/npa/18735/20230809154525_3A0729P2_66.jpg",
+   "note": "ทรัพย์ NPA ขายโดย SAM (บสส.) แบบซื้อตรง ขายตามสภาพ อาจต้องซ่อม ต้องเข้าไปดูบ้านเอง. รหัส 3A0729 ที่ดินลึกราว 26.7 ม. ค่าส่วนกลางราว 17,374 บาท/ปี (ข้อมูล พ.ค. 67). ไม่ระบุพื้นที่ใช้สอย. พิกัดห่าง MRT ภาษีเจริญราว 0.8 กม. (เส้นตรง).",
+   "lat": 13.705342,
+   "lng": 100.433982,
+   "geo": "โครงการ",
+   "hist": [
+    [
+     "2026-12-13",
+     3517000
+    ]
+   ],
+   "hidden": false
+  },
+  {
+   "id": "BK046",
+   "pin": false,
+   "status": "ยังขาย",
+   "checked": "2026-12-13",
+   "found": "2026-12-13",
+   "type": "ทาวน์โฮม",
+   "hand": "มือ 2 (NPA SAM)",
+   "cond": "ไม่ระบุ (NPA อาจต้องซ่อม)",
+   "name": "วิสดอม กรีนทาวน์ ทาวน์เฮ้าส์ 3 ชั้น หลังมุม (SAM TL0266)",
+   "price": 4840000,
+   "was": null,
+   "land": 24.2,
+   "area": null,
+   "bed": 3,
+   "bath": 4,
+   "loc": "1/8 หมู่บ้านวิสดอม กรีนทาวน์ ถ.เพชรเกษม แขวงบางแวก เขตภาษีเจริญ",
+   "url": "https://www.sam.or.th/site/npa/detail.php?id=22105",
+   "img": "https://www.sam.or.th/site/images/npa/22105/20250919110923_TL0266P3_68.jpg",
+   "note": "ทรัพย์ NPA ขายโดย SAM (บสส.) แบบซื้อตรง ขายตามสภาพ อาจต้องซ่อม ต้องเข้าไปดูบ้านเอง. รหัส TL0266 ติดถนน 2 ด้าน (หลังมุม) มีโรงจอดรถ. ไม่ระบุพื้นที่ใช้สอย. พิกัดห่าง MRT ภาษีเจริญราว 2.1 กม. (เส้นตรง).",
+   "lat": 13.731716,
+   "lng": 100.434499,
+   "geo": "โครงการ",
+   "hist": [
+    [
+     "2026-12-13",
+     4840000
+    ]
+   ],
+   "hidden": false
+  },
+  {
+   "id": "BK047",
+   "pin": false,
+   "status": "ยังขาย",
+   "checked": "2026-12-13",
+   "found": "2026-12-13",
+   "type": "บ้านแฝด",
+   "hand": "มือ 2",
+   "cond": "โครงการเสร็จ ธ.ค. 2566 (ยังใหม่)",
+   "name": "นีโอ โฮม บางแค (Neo Home Bangkhae) บ้านแฝด 2 ชั้น",
+   "price": 6649000,
+   "was": null,
+   "land": 39.2,
+   "area": 140,
+   "bed": 4,
+   "bath": 3,
+   "loc": "ซ.กาญจนาภิเษก 5/1 แขวงหลักสอง เขตบางแค",
+   "url": "https://www.thailand-property.com/ads/4-bedroom-house-for-sale-in-neo-home-bangkae-lak-song-bangkok_78858ba267c1-636e-ab52-7ae0-25aad089",
+   "img": "https://img.thailand-property.com/eyJidWNrZXQiOiJwcmQtbGlmdWxsY29ubmVjdC1iYWNrZW5kLWIyYi1pbWFnZXMiLCJrZXkiOiJwcm9wZXJ0aWVzLzAxOWNmZjQ3LTliZjItNzRlZi1iMzYzLThkMjM3ZmUxNDExMi8wMTlkYjQ4MC1lN2MyLTczN2ItYWI1Yi0xNWMxNGMxMmYxYzAuanBnIiwiYnJhbmQiOiJ0aGFpbGFuZHByb3BlcnR5IiwiZWRpdHMiOnsicm90YXRlIjpudWxsLCJyZXNpemUiOnsid2lkdGgiOjExNzAsImhlaWdodCI6NzgwLCJmaXQiOiJjb3ZlciJ9fX0=",
+   "note": "โครงการเล็ก 40 หลัง (เสร็จ ธ.ค. 2566) จอดรถ 2 คัน หน้าบ้านทิศเหนือ แถมแอร์ 3 เครื่องและชุดครัว มีสระว่ายน้ำ/ฟิตเนส/รปภ. 24 ชม. ประกาศจาก Thailand-Property (ตัวแทน ThaiPropertyInvestor) ต่อรองได้. ซอยเดียวกับ BK001. ประกาศอ้างว่าห่าง MRT หลักสองราว 4 กม. (ระยะขับรถ). พิกัดห่าง MRT หลักสองราว 2.4 กม. (เส้นตรง).",
+   "lat": 13.6918,
+   "lng": 100.39856,
+   "geo": "โครงการ",
+   "hist": [
+    [
+     "2026-12-13",
+     6649000
+    ]
+   ],
+   "hidden": false
+  },
+  {
+   "id": "BK048",
+   "pin": false,
+   "status": "ยังขาย",
+   "checked": "2026-12-13",
+   "found": "2026-12-13",
+   "type": "ทาวน์โฮม",
+   "hand": "มือ 2",
+   "cond": "สภาพเดิม",
+   "name": "เดอะ เนเจอร์ ซิตี้ เพชรเกษม 69 ทาวน์โฮม 3 ชั้น (20 ตร.ว.)",
+   "price": 2950000,
+   "was": null,
+   "land": 20,
+   "area": 180,
+   "bed": 4,
+   "bath": 3,
+   "loc": "ถ.เลียบคลองภาษีเจริญฝั่งใต้ (ซ.เพชรเกษม 69) เขตหนองแขม",
+   "url": "https://www.ennxo.com/product/1191592",
+   "img": "https://cdn.media.ennxo.com/uploads/products/og/d356dc790312ace93d77a63b290031d3.jpg",
+   "note": "ทาวน์โฮม 3 ชั้น 4 นอน จอดรถได้ (ข้อความประกาศเขียน 3 น้ำ แต่ช่องข้อมูลระบุ 4 น้ำ). พิกัดจากหมุดในประกาศ ennxo ไม่พบโครงการใน OSM. พิกัดห่าง MRT หลักสองราว 3.9 กม. (เส้นตรง).",
+   "lat": 13.68973,
+   "lng": 100.3808,
+   "geo": "ประมาณ",
+   "hist": [
+    [
+     "2026-12-13",
+     2950000
+    ]
+   ],
+   "hidden": false
   }
  ],
  "projects": [
@@ -1272,6 +1551,19 @@
    "status": "เปิดขาย",
    "img": "https://akralandandhouse.com/wp-content/uploads/2026/05/Banner-2.webp",
    "url": "https://akralandandhouse.com/property/themirthlite_phetkasem63/"
+  },
+  {
+   "name": "Sol Midtown เพชรเกษม–สาทร",
+   "dev": "The Iconic Property",
+   "type": "ทาวน์โฮม / บ้านแฝด",
+   "from": 5759000,
+   "to": 12500000,
+   "area": "ไม่ระบุ",
+   "bed": "4",
+   "near": "MRT เพชรเกษม 48 ประมาณ 1.6 กม. (เส้นตรง)",
+   "status": "ต้องเช็ก",
+   "img": "https://cdn.fazwaz.com/nw/VnYIs8tAiPNwfhTKnBgmgO6Rxrc/0x0/project/155016/6d725b9259223488243d049b92856d02.png",
+   "url": "https://www.samuitimes.com/projects/thailand/bangkok/phasi-charoen/bang-duan/sol-midtown-petchkasemsathorn"
   }
  ]
 }
