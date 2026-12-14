@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T07:35:00+07:00",
+ "updated": "2026-12-14T07:50:00+07:00",
  "sheet": "https://docs.google.com/spreadsheets/d/1boSJU5nc_TYHnZh1auTI-aPWJzwiFTDa2HtI9WxRLFE/edit",
  "houses": [
   {
@@ -1517,6 +1517,37 @@
     [
      "2026-12-14",
      8013000
+    ]
+   ],
+   "hidden": false
+  },
+  {
+   "id": "BK050",
+   "pin": false,
+   "status": "ยังไม่ยืนยัน",
+   "checked": "2026-12-14",
+   "found": "2026-12-14",
+   "type": "บ้านเดี่ยว",
+   "hand": "มือ 2",
+   "cond": "หลังมุม (ไม่ระบุสภาพ)",
+   "name": "บ้านเดี่ยว หลังมุม 130 ตร.ว. พุทธมณฑลสาย 2 (4 ห้องนอน)",
+   "price": 8900000,
+   "was": null,
+   "land": 130,
+   "area": 183,
+   "bed": 4,
+   "bath": null,
+   "loc": "พุทธมณฑลสาย 2 เขตบางแค",
+   "url": "https://www.livinginsider.com/detail/house-for-sale-bang-kae-phetkasem-4bedroom-3146334",
+   "img": "",
+   "note": "ข้อมูลจากผลค้นหา LivingInsider (บล็อกบอต ยังไม่ได้เปิดหน้าจริง): หลังมุม 130 ตร.ว. 183 ตร.ม. ประกาศว่าห่าง MRT หลักสองราว 10 นาที ไม่ทราบจำนวนห้องน้ำ/พิกัดแน่ชัด จึงไม่ใส่พิกัด ต้องเปิดเช็กเอง",
+   "lat": null,
+   "lng": null,
+   "geo": "ประมาณ",
+   "hist": [
+    [
+     "2026-12-14",
+     8900000
     ]
    ],
    "hidden": false
