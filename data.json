@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T07:05:23+07:00",
+ "updated": "2026-12-15T07:20:00+07:00",
  "sheet": "https://docs.google.com/spreadsheets/d/1boSJU5nc_TYHnZh1auTI-aPWJzwiFTDa2HtI9WxRLFE/edit",
  "houses": [
   {
@@ -223,7 +223,7 @@
    "id": "BK008",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-14",
+   "checked": "2026-12-15",
    "found": "2026-12-06",
    "type": "ทาวน์โฮม",
    "hand": "มือ 2",
