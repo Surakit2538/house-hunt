@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-17T13:10:00+07:00",
+ "updated": "2026-12-18T07:15:00+07:00",
  "sheet": "https://docs.google.com/spreadsheets/d/1boSJU5nc_TYHnZh1auTI-aPWJzwiFTDa2HtI9WxRLFE/edit",
  "houses": [
   {
    "id": "BK001",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-06",
    "type": "บ้านแฝด",
    "hand": "มือ 2",
@@ -99,7 +99,7 @@
    "id": "BK004",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-06",
    "type": "บ้านเดี่ยว",
    "hand": "มือ 2",
@@ -130,7 +130,7 @@
    "id": "BK005",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-06",
    "type": "บ้านเดี่ยว",
    "hand": "มือ 2",
@@ -186,7 +186,7 @@
      5900000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK007",
@@ -279,7 +279,7 @@
      2700000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK010",
@@ -310,7 +310,7 @@
      1990000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK011",
@@ -372,7 +372,7 @@
      2490000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK013",
@@ -589,7 +589,7 @@
      2190000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK020",
@@ -620,7 +620,7 @@
      2390000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK021",
@@ -651,7 +651,7 @@
      2390000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK022",
@@ -682,7 +682,7 @@
      2490000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK023",
@@ -713,7 +713,7 @@
      3450000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK024",
@@ -744,7 +744,7 @@
      3690000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK025",
@@ -775,13 +775,13 @@
      3790000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK026",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-10",
    "type": "ทาวน์โฮม",
    "hand": "มือ 2",
@@ -837,13 +837,13 @@
      4800000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK028",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-11",
    "type": "บ้านเดี่ยว",
    "hand": "มือ 2",
@@ -899,13 +899,13 @@
      2190000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK030",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-12",
    "type": "บ้านเดี่ยว",
    "hand": "มือ 2",
@@ -936,7 +936,7 @@
    "id": "BK031",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-12",
    "type": "บ้านเดี่ยว",
    "hand": "มือ 2",
@@ -967,7 +967,7 @@
    "id": "BK032",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-12",
    "type": "บ้านเดี่ยว",
    "hand": "มือ 2",
@@ -1023,13 +1023,13 @@
      4490000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK034",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-12",
    "type": "บ้านแฝด",
    "hand": "มือ 2",
@@ -1060,7 +1060,7 @@
    "id": "BK035",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-12",
    "type": "บ้านแฝด",
    "hand": "มือ 2",
@@ -1091,7 +1091,7 @@
    "id": "BK036",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-12",
    "type": "บ้านแฝด",
    "hand": "มือ 2",
@@ -1147,7 +1147,7 @@
      2890000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK038",
@@ -1178,7 +1178,7 @@
      2690000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK039",
@@ -1209,13 +1209,13 @@
      2790000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK040",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-13",
    "type": "บ้านเดี่ยว",
    "hand": "มือ 2 (NPA SAM)",
@@ -1246,7 +1246,7 @@
    "id": "BK041",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-13",
    "type": "บ้านเดี่ยว",
    "hand": "มือ 2 (NPA SAM)",
@@ -1277,7 +1277,7 @@
    "id": "BK042",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-13",
    "type": "บ้านเดี่ยว",
    "hand": "มือ 2 (NPA SAM)",
@@ -1308,7 +1308,7 @@
    "id": "BK043",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-13",
    "type": "บ้านเดี่ยว",
    "hand": "มือ 2 (NPA SAM)",
@@ -1339,7 +1339,7 @@
    "id": "BK044",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-13",
    "type": "บ้านเดี่ยว",
    "hand": "มือ 2 (NPA SAM)",
@@ -1370,7 +1370,7 @@
    "id": "BK045",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-13",
    "type": "ทาวน์โฮม",
    "hand": "มือ 2 (NPA SAM)",
@@ -1401,7 +1401,7 @@
    "id": "BK046",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-13",
    "type": "ทาวน์โฮม",
    "hand": "มือ 2 (NPA SAM)",
@@ -1488,7 +1488,7 @@
      2950000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK049",
@@ -1519,7 +1519,7 @@
      8013000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK050",
@@ -1581,7 +1581,7 @@
      2381000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK052",
@@ -1612,7 +1612,7 @@
      4808000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK053",
@@ -1643,7 +1643,7 @@
      3886000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK054",
@@ -1674,13 +1674,13 @@
      3816000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK055",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "found": "2026-12-16",
    "type": "บ้านเดี่ยว",
    "hand": "มือ 2",
@@ -1736,7 +1736,7 @@
      1450000
     ]
    ],
-   "hidden": false
+   "hidden": true
   }
  ],
  "projects": [
