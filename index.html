@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>บ้านใกล้ MRT · บางแค–หลักสอง</title>
+<title>บ้านใกล้ MRT · บางแค–จรัญฯ</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -177,7 +177,7 @@ const ic={
  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
  x:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
 };
-const MRT=[['บางไผ่',13.72462,100.46508],['บางหว้า',13.72027,100.45702],['เพชรเกษม 48',13.71556,100.44545],['ภาษีเจริญ',13.71291,100.43433],['บางแค',13.71194,100.42234],['หลักสอง',13.71088,100.40948]];
+const MRT=[['บางอ้อ',13.79898,100.50979],['บางพลัด',13.79241,100.50489],['สิรินธร',13.78387,100.49333],['บางยี่ขัน',13.77738,100.48526],['บางขุนนนท์',13.76333,100.47330],['ไฟฉาย',13.75580,100.46932],['จรัญฯ 13',13.74017,100.47071],['ท่าพระ',13.72965,100.47404],['บางไผ่',13.72462,100.46508],['บางหว้า',13.72027,100.45702],['เพชรเกษม 48',13.71556,100.44545],['ภาษีเจริญ',13.71291,100.43433],['บางแค',13.71194,100.42234],['หลักสอง',13.71088,100.40948]];
 const POI=[['shop','เดอะมอลล์ บางแค',13.71325,100.40783],['shop','ซีคอน บางแค',13.71159,100.43411],['shop','บิ๊กซี เพชรเกษม',13.70687,100.38112],['shop','แม็คโคร บางบอน',13.67061,100.40793],['hosp','รพ.เกษมราษฎร์ บางแค',13.71011,100.39802],['hosp','รพ.พญาไท 3',13.72288,100.46406]];
 const km=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 const near=o=>MRT.map(s=>[s[0],km(o.lat,o.lng,s[1],s[2])]).sort((a,b)=>a[1]-b[1])[0];
@@ -437,7 +437,7 @@ $('lb').onclick=()=>$('lb').setAttribute('aria-expanded',$('layers').classList.t
 history.replaceState(null,'');
 setSnap('half');
 if(!phone.matches)sel=(H.find(h=>h.pin&&h.img&&!h.hide)||H.find(h=>h.img&&!h.sold&&!h.hide)||{}).id;
-map.fitBounds(L.latLngBounds(H.filter(h=>!h.sold&&!h.hide).map(h=>[h.lat,h.lng]).concat(MRT.map(s=>[s[1],s[2]]))),{...pad(),animate:false});
+map.fitBounds(L.latLngBounds(H.filter(h=>!h.sold&&!h.hide).map(h=>[h.lat,h.lng]).concat(MRT.filter(s=>H.some(h=>h.mrt===s[0])).map(s=>[s[1],s[2]]))),{...pad(),animate:false});
 render();setSnap('half');
 map.on('zoomend',pins);
 if(SYNC)fetch(SYNC,{cache:'no-cache'}).then(r=>r.json()).then(r=>{
