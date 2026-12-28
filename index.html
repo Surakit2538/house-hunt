@@ -2,106 +2,162 @@
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>บ้านใกล้ MRT · บางแค–หลักสอง</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <style>
-:root{--bg:#0D1311;--panel:rgba(18,25,22,.88);--line:rgba(216,184,120,.2);--ink:#F1ECE2;--soft:#AEB8B2;--mute:#7F8A84;--gold:#D8B878;--mrt:#4C86F0;--ok:#9EE0B4;--warn:#F0B48A;--bad:#F09A9A}
-*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans Thai',Tahoma,sans-serif;overflow:hidden}
-h1,h2,h3{font-family:'Noto Serif Thai',Georgia,serif;font-weight:700;margin:0;line-height:1.2}
-img{display:block}button,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.app{position:relative;height:100vh}
-#map{position:absolute;inset:0;background:#0B100E}
+/* Look and spacing follow github.com/burakorkmez/uber-clone (src/constants/theme.ts) */
+:root{color-scheme:light dark;--text:#0B0B0C;--soft:#5C6068;--bg:#FFF;--el:#F1F2F4;--line:#D9DCE1;--danger:#B3261E;--acc:#F2B21B;--onacc:#0B0B0C;--land:#E9ECEF;--mrt:#1D5BD6;--sh:0 2px 10px rgba(0,0,0,.18)}
+@media(prefers-color-scheme:dark){:root{--text:#FFF;--soft:#A9AEB8;--bg:#141517;--el:#26282C;--line:#3A3D43;--danger:#FF8A80;--land:#1E2126;--mrt:#6D9BFF;--sh:0 2px 10px rgba(0,0,0,.5)}}
+*{box-sizing:border-box;min-width:0}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{border:3px solid transparent;border-radius:5px;background:var(--line) content-box}::-webkit-scrollbar-thumb:hover{background-color:var(--soft)}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:none}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}}
+html,body{height:100%}body{margin:0;background:var(--land);color:var(--text);font:16px/1.5 'IBM Plex Sans Thai',-apple-system,'Segoe UI',Tahoma,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:700;line-height:1.3}
+img{display:block}button,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.app{position:relative;height:100vh;height:100dvh;overflow:hidden}
+/* isolation keeps Leaflet's own z-indexes (up to 1000) under the panel, sheet and close button */
+#map{position:absolute;inset:0;background:var(--land);isolation:isolate;z-index:0}
 .leaflet-container{font-family:inherit}
-.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.78) contrast(.92) saturate(.5)}
-.leaflet-control-attribution{background:rgba(13,19,17,.7)!important;color:var(--mute)!important}.leaflet-control-attribution a{color:#B9C4BE!important}
-.leaflet-bar a{background:#141C19!important;color:var(--ink)!important;border-color:var(--line)!important}
-.pp{display:flex;align-items:center;gap:6px;background:#141C19;border:1.5px solid var(--gold);color:var(--ink);border-radius:30px;padding:3px 11px 3px 3px;font-weight:600;font-size:13px;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.55);transform:translate(-50%,-50%);width:max-content;transition:transform .18s}
-.pp img,.pp i{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#2A3631;flex:none}
-.pp.pin::after{content:"★";color:var(--gold);margin-left:2px}
-.pp.on{background:var(--gold);color:#141C19;transform:translate(-50%,-50%) scale(1.15)}.pp.on::after{color:#141C19}
-.pp.new{position:relative}.pp.new::before{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid #141C19}
-.pp.dim{opacity:.45;border-color:var(--mute)}
-.pp.pj{border-color:var(--ok)}.pp.pj.on{background:var(--ok)}
-.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#141C19;color:var(--ink);border:1px solid var(--line)}
-.pop{font:13px/1.5 'IBM Plex Sans Thai',sans-serif;min-width:180px}.pop b{display:block;font-size:14px}.pop a{color:var(--gold)}
-.st{width:14px;height:14px;border-radius:50%;background:var(--ink);border:4px solid var(--mrt);transform:translate(-50%,-50%)}
-.stl{color:#9DBBF7;font-size:12px;font-weight:600;white-space:nowrap;transform:translate(-50%,6px);text-shadow:0 1px 3px #000;width:max-content}
-.poi{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1E2622;border:1px solid #4A5650;color:#C9D2CD;transform:translate(-50%,-50%)}
+/* plain OpenStreetMap pictures, only when the vector map cannot start */
+.osm{filter:grayscale(.6) contrast(.72) brightness(1.14)}
+@media(prefers-color-scheme:dark){.osm{filter:invert(1) hue-rotate(180deg) grayscale(.6) brightness(.95) contrast(.8)}}
+.leaflet-tooltip{background:var(--text);color:var(--bg);border:0;border-radius:12px;font-weight:600;padding:4px 12px;box-shadow:var(--sh)}.leaflet-tooltip::before{display:none}
+.leaflet-top.leaflet-left{left:432px}
+.leaflet-control-attribution{background:none!important;color:var(--soft)!important;font-size:10px}.leaflet-control-attribution a{color:inherit!important}
+.leaflet-bar{border:0!important;box-shadow:var(--sh)!important;border-radius:14px!important;overflow:hidden}.leaflet-bar a{background:var(--bg)!important;color:var(--text)!important;border-color:var(--el)!important;width:44px!important;height:44px!important;line-height:44px!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--bg);color:var(--text);box-shadow:var(--sh)}.leaflet-popup-content-wrapper{border-radius:18px}
+.pop{font:14px/1.45 'IBM Plex Sans Thai',sans-serif;min-width:200px;color:var(--soft)}.pop b{display:block;font-size:16px;color:var(--text)}.pop a{color:var(--text);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.pl{display:block;width:100%;min-height:52px;padding:7px 0;color:var(--text);font-weight:600}.pl span{color:var(--soft);font-weight:500}
+/* pins */
+.pp{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;height:34px;padding:0 12px;border-radius:17px;background:var(--bg);color:var(--text);font-weight:700;font-size:14px;white-space:nowrap;width:max-content;box-shadow:var(--sh);transform:translate(-50%,-50%);transition:transform .12s ease-out}
+.pp::after{content:"";position:absolute;inset:-6px}
+.pp b{color:var(--acc)}
+.pp.cl,.pp.on{background:var(--text);color:var(--bg)}
+.pp.cl{width:42px;height:42px;padding:0;border-radius:50%;border:3px solid var(--bg);font-size:15px}
+.pp.on{transform:translate(-50%,-50%) scale(1.15)}
+.pp.pj:not(.on){background:var(--acc);color:var(--onacc)}
+.pp.new::before{content:"";position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:var(--acc);border:2px solid var(--bg)}
+.pp.dim{opacity:.55}
+.st{width:14px;height:14px;border-radius:50%;background:var(--bg);border:4px solid var(--mrt);transform:translate(-50%,-50%)}
+.st.stop{width:22px;height:22px;border-radius:5px;background:var(--bg);border:7px solid var(--text)}
+.stl{color:var(--mrt);font-size:12px;font-weight:700;white-space:nowrap;transform:translate(-50%,6px);width:max-content;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 3px var(--bg)}
+.stl.stop{color:var(--text);font-size:13px;transform:translate(-50%,12px)}
+.far .stl:not(.stop),#map:not(.far) .stl.stop{display:none}
+.poi{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--soft);box-shadow:0 1px 4px rgba(0,0,0,.2);transform:translate(-50%,-50%)}
 .poi svg{width:14px;height:14px}
-.panel{position:absolute;left:16px;top:16px;bottom:16px;width:410px;background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;z-index:500}
-.ph{padding:20px 20px 8px}.ph h1{font-size:25px}.ph p{color:var(--soft);margin:3px 0 0;font-size:13.5px}
-.live{display:inline-flex;align-items:center;gap:6px}.live b{width:8px;height:8px;border-radius:50%;background:var(--ok)}
-.work{display:flex;align-items:center;gap:8px;margin:10px 20px 4px;padding:8px 12px;border-radius:12px;background:rgba(76,134,240,.08);border:1px solid rgba(76,134,240,.25);font-size:13.5px;color:var(--soft)}
-.work select{flex:1;background:#141C19;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-height:36px}
-.tabs{display:flex;gap:6px;padding:8px 20px 10px;overflow-x:auto;scrollbar-width:none}
-.tab{flex:none;border:1px solid var(--line);border-radius:30px;padding:0 14px;font-size:14px;color:var(--soft);background:none;cursor:pointer;min-height:40px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
-.tab.on{background:var(--gold);color:#141C19;border-color:var(--gold);font-weight:600}
-.tab em{font-style:normal;font-size:12px;opacity:.75}
-.sort{display:flex;justify-content:space-between;align-items:center;padding:0 20px 8px;font-size:13px;color:var(--soft)}
-.sort select{background:#141C19;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:13px}
-.list{overflow:auto;padding:2px 12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
-.it{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:8px;border-radius:14px;border:1px solid transparent;cursor:pointer;text-align:left;background:none;width:100%;text-decoration:none;color:inherit}
-.it:hover,.it.on{background:rgba(216,184,120,.08);border-color:var(--line)}
+/* shared pieces: round icon + two lines of text */
+.ic{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--el);font-style:normal}.ic svg{width:20px;height:20px}
+.row{display:flex;align-items:center;gap:16px;min-height:60px;padding:8px 0;width:100%}
+.row b,.hot b{display:block;font-size:16px;font-weight:600;line-height:1.35}.row span,.hot span{display:block;font-size:14px;line-height:1.45;color:var(--soft);font-weight:500}
+.hot span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hot{flex:none;padding:8px 12px;border-radius:14px;background:var(--el)}.hot .ic{background:var(--acc);color:var(--onacc)}
+button,.btn{transition:transform .12s ease-out}button:active,.btn:active{transform:scale(.97)}
+/* list panel */
+.panel{position:absolute;left:16px;top:16px;bottom:16px;width:400px;background:var(--bg);border-radius:24px;box-shadow:var(--sh);display:flex;flex-direction:column;overflow:hidden;z-index:500}
+.ph{position:relative;display:flex;align-items:center;gap:12px;padding:22px 20px 14px}.ph>div{flex:1}.ph h1{font-size:26px;line-height:1.25}.ph p{color:var(--soft);font-size:14px;font-weight:500}.ph svg{width:72px;height:72px;flex:none;margin:-6px 0 -8px}
+.grip{display:none}
+/* the one question: what kind of house */
+.ask{display:flex;align-items:center;margin:0 20px;border-radius:30px;background:var(--el)}
+.ask button:first-child{flex:1;display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 8px 8px 20px;border-radius:30px;font-size:19px;font-weight:600;line-height:1.3}.ask svg{width:22px;height:22px;flex:none}.ask.on button:first-child{font-size:16px}
+.ask [data-clear]{display:none;place-items:center;width:52px;height:52px;border-radius:50%}.ask.on [data-clear]{display:grid}
+.tabs{display:flex;gap:8px;padding:12px 20px 4px}
+.tab{border:0;border-radius:23px;padding:0 16px;font-size:15px;font-weight:600;background:var(--el);cursor:pointer;min-height:46px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.tab svg,.by svg{width:16px;height:16px;flex:none}.tab[data-menu]{flex:1;justify-content:space-between}
+.tab[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.tab em{font-style:normal;font-size:13px;font-weight:500;opacity:.7}
+.sort{display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-size:14px;font-weight:500;color:var(--soft)}#count{font-size:17px;font-weight:700;color:var(--text)}
+.by{display:flex;align-items:center;gap:6px;min-height:46px;font-size:15px;font-weight:600;color:var(--text)}
+.list{overflow:auto;padding:0 20px 20px;display:flex;flex-direction:column;flex:1;overscroll-behavior:contain}
+.it{flex:none;display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:center;padding:10px 0;border-radius:16px;width:100%}
+.it.on{background:var(--el);box-shadow:0 0 0 8px var(--el);margin:8px 0}
 .it.dim{opacity:.6}
-.th{position:relative;width:104px;height:84px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#2A3631,#1A221F)}
-.th img{width:100%;height:100%;object-fit:cover}
-.th .no{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:var(--mute);text-align:center;padding:6px}
-.it h3{font-family:inherit;font-size:15.5px;font-weight:600}
-.it .m{font-size:13px;color:var(--soft)}.it .p{color:var(--gold);font-weight:600;font-size:17px;margin-top:2px;display:flex;gap:8px;align-items:baseline}
-.it .p s{color:var(--mute);font-size:13px;font-weight:400}
-.tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
-.tag{font-size:11.5px;border-radius:20px;padding:0 8px;line-height:20px;background:rgba(255,255,255,.06);color:var(--soft)}
-.tag.g{background:rgba(143,209,165,.15);color:var(--ok)}.tag.y{background:rgba(216,184,120,.15);color:var(--gold)}.tag.o{background:rgba(240,180,138,.14);color:var(--warn)}.tag.r{background:rgba(240,154,154,.14);color:var(--bad)}
-.sec{font-size:13px;color:var(--gold);padding:10px 8px 2px}
-.empty{color:var(--soft);font-size:14px;padding:20px 8px;text-align:center}
-.layers{position:absolute;right:16px;top:16px;z-index:500;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:380px}
-.lt{background:var(--panel);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:30px;min-height:40px;padding:0 14px;font-size:13px;color:var(--soft);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.lt[aria-pressed=true]{color:var(--ink);border-color:var(--gold)}
-.lt svg{width:14px;height:14px}
-.sheet{position:absolute;right:16px;bottom:16px;width:min(600px,calc(100% - 460px));max-height:calc(100% - 90px);overflow:auto;background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:22px;display:grid;grid-template-columns:230px minmax(0,1fr);z-index:600;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.th{width:88px;height:88px;border-radius:14px;overflow:hidden;background:var(--el)}.th img{width:100%;height:100%;object-fit:cover}
+.no{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--soft);font-size:14px;font-weight:500}.no svg{width:28px;height:28px}
+.th .no span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.it h3{font-size:16px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it .m{font-size:14px;line-height:1.45;color:var(--soft);font-weight:500}
+.it .p{font-size:17px;font-weight:700;margin-top:2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.it .p s{color:var(--soft);font-size:14px;font-weight:500}
+.tag{font-size:12.5px;font-weight:600;border-radius:12px;padding:0 9px;line-height:23px;background:var(--el);color:var(--soft)}.it.on .tag{background:var(--bg)}
+.tag.a,.it.on .tag.a{background:var(--acc);color:var(--onacc)}.tag.r{color:var(--danger)}
+.sec{font-size:17px;font-weight:700;padding:20px 0 4px}
+.empty{color:var(--soft);font-weight:500;padding:20px 0;text-align:center}.empty svg{display:block;width:110px;height:110px;margin:0 auto 8px}
+/* map button */
+.lb,.x{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--bg);box-shadow:var(--sh)}
+.lb{position:absolute;right:16px;top:16px;z-index:500}.lb svg{width:22px;height:22px}
+.layers{display:none;position:absolute;right:16px;top:72px;z-index:700;background:var(--bg);border-radius:18px;box-shadow:var(--sh);padding:6px 14px;min-width:220px}.layers.open{display:block}
+.lt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;font-weight:600}.lt .ic{width:38px;height:38px}.lt[aria-pressed=true] .ic{background:var(--text);color:var(--bg)}.lt[aria-pressed=false]{color:var(--soft)}
+/* house */
+.sheet{position:absolute;right:16px;bottom:16px;width:400px;max-height:calc(100% - 96px);background:var(--bg);border-radius:24px;box-shadow:var(--sh);display:flex;flex-direction:column;overflow:hidden;z-index:600}
 .sheet[hidden]{display:none}
-.gal{background:#2A3631}.gal img{width:100%;height:100%;min-height:260px;object-fit:cover}
-.gal .no{display:grid;place-items:center;height:100%;min-height:200px;color:var(--mute);font-size:13px;padding:16px;text-align:center}
-.x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(13,19,17,.7);cursor:pointer;display:grid;place-items:center}
-.sb{padding:18px 20px;position:relative}.sb h2{font-size:21px;padding-right:44px}.sb .loc{color:var(--soft);font-size:13.5px}
-.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0}.price b{font-family:'Noto Serif Thai',serif;font-size:28px;color:var(--gold)}.price s{color:var(--mute)}
-.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 10px}.kv div{background:rgba(255,255,255,.05);border-radius:10px;padding:6px;text-align:center}.kv b{display:block;font-size:17px}.kv span{font-size:12px;color:var(--soft)}
-.cm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;background:rgba(76,134,240,.08);border:1px solid rgba(76,134,240,.25);border-radius:12px;padding:10px 12px}
-.cm .n{font-family:'Noto Serif Thai',serif;font-size:26px;line-height:1}.cm .n small{font-size:13px;font-family:'IBM Plex Sans Thai',sans-serif;color:var(--soft)}
-.cm .bar{display:flex;height:6px;border-radius:4px;overflow:hidden;gap:2px}
-.cm .lg{grid-column:1/-1;font-size:12px;color:var(--soft)}
-.hist{margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
-.hist svg{width:100%;height:36px}.hist span{font-size:12.5px;color:var(--soft);text-align:right}
-.nt{font-size:13px;color:var(--soft);margin-top:10px}
-.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.btn{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:12px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:14px;background:none;cursor:pointer}
-.btn.s{background:var(--gold);color:#141C19;font-weight:600}.btn svg{width:16px;height:16px}
-.small{font-size:12px;color:var(--mute);margin-top:8px}
+.sc{flex:1;overflow:auto;overscroll-behavior:contain}
+.gal{height:210px;background:var(--el)}.gal img{width:100%;height:100%;object-fit:cover}
+.x{position:absolute;right:12px;top:12px}
+.ps{position:absolute;left:12px;top:20px;background:var(--bg);box-shadow:var(--sh);border-radius:16px;padding:0 12px;line-height:32px;font-size:14px;font-weight:600}
+.sb{padding:16px 20px 8px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.price b{font-size:30px;line-height:1.2;letter-spacing:-.6px;font-variant-numeric:tabular-nums}.price s{color:var(--soft);font-weight:500}
+.sb h2{font-size:18px;font-weight:600;margin-top:4px}.loc{color:var(--soft);font-size:14px;font-weight:500}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--el);border-radius:14px;padding:12px 4px;margin:12px 0 6px;text-align:center}.kv b{display:block;font-size:18px;font-weight:700;line-height:1.3}.kv span{font-size:13px;color:var(--soft);font-weight:500}
+.more summary{list-style:none;cursor:pointer}.more summary::-webkit-details-marker{display:none}.more summary .ic svg{transition:transform .18s}.more[open] summary .ic svg{transform:rotate(180deg)}
+.hist{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin:6px 0}.hist svg{width:100%;height:36px}.hist span{font-size:13px;color:var(--soft);text-align:right}
+.nt{font-size:15px;margin:8px 0}.small{font-size:13px;color:var(--soft);margin:8px 0}.small a{color:var(--text);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px 16px}
+.btn{flex:1 1 0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0 8px;border-radius:12px;color:var(--text);text-decoration:none;font-size:14px;font-weight:600;background:var(--el);white-space:nowrap}
+.btn.s{flex:1 0 100%;flex-direction:row;gap:10px;background:var(--text);color:var(--bg);font-size:17px}.btn svg{width:20px;height:20px;flex:none}.btn[data-pin][aria-pressed=true]{background:var(--acc);color:var(--onacc)}
+/* our own picker: a panel from the bottom on phones, over the list on wide screens */
+.dlg{position:fixed;inset:auto auto 16px 16px;margin:0;width:400px;max-width:none;max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:24px;background:var(--bg);color:var(--text);box-shadow:var(--sh);overflow:hidden}
+.dlg[open]{display:flex;flex-direction:column;animation:show .18s ease-out}.dlg::backdrop{background:rgba(0,0,0,.45);animation:show .18s ease-out}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 12px 6px 20px}.dh h2{font-size:22px}.dh button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%}
+.db{overflow:auto;overscroll-behavior:contain;padding:0 20px 16px}
+.db h3{font-size:16px;margin:16px 0 8px}.db h3 small{font-size:13px;font-weight:500;color:var(--soft)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts .tab{min-height:48px}
+.db .row{border-radius:14px;font-size:17px;font-weight:600;justify-content:space-between}.db .row em{font-style:normal;color:var(--soft);font-weight:500;font-size:15px;margin-left:8px}.db .row svg{width:22px;height:22px;flex:none}.db .row[aria-pressed=false] svg{visibility:hidden}
+.df{display:flex;gap:8px;padding:12px 20px 16px;border-top:1px solid var(--el)}.df .btn{font-size:16px}.df .btn.s{flex:2 1 0}
+.toast{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:1100;display:flex;align-items:center;gap:4px;background:var(--text);color:var(--bg);border-radius:26px;padding:4px 20px;min-height:52px;font-size:15px;font-weight:600;width:max-content;max-width:calc(100% - 24px);box-shadow:var(--sh)}.toast:empty{display:none}
+.toast button{min-height:44px;padding:0 12px;margin-right:-12px;font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
 .err{position:absolute;inset:0;display:grid;place-items:center;z-index:900;background:var(--bg);color:var(--soft);padding:24px;text-align:center}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:900px){
- html,body{height:auto}body{overflow:auto}.app{height:auto;display:flex;flex-direction:column}
- #map{position:relative;height:56vh;order:1}
- .layers{top:10px;right:10px;left:10px;max-width:none;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}
- /* fixed bottom sheet: opening a house must not move the page under the finger */
- .sheet{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:80vh;border-radius:22px 22px 0 0;grid-template-columns:1fr;z-index:1000;overscroll-behavior:contain}
- .gal img{min-height:160px;height:190px}
- .panel{position:relative;inset:auto;width:auto;margin:12px 10px 20px;order:3;backdrop-filter:none}
- .list{overflow:visible}
+ /* map on top, one panel over its lower edge; the list panel is sized by --h (peek / half / full) */
+ .panel{left:0;right:0;top:auto;bottom:0;width:auto;height:var(--h,50dvh);border-radius:24px 24px 0 0;transition:height .22s ease-out}
+ .panel.drag{transition:none}
+ .ph{padding-top:24px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+ .grip{display:block;position:absolute;inset:0;width:100%;cursor:grab}.grip:active{transform:none}.grip::before{content:"";position:absolute;left:50%;top:9px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--line)}
+ .lb{right:12px;top:12px}.layers{right:12px;top:68px}
+ .dlg{inset:auto 0 0;width:auto;max-height:88dvh;border-radius:24px 24px 0 0}
+ .leaflet-control-zoom{display:none}.leaflet-top.leaflet-left{left:0}
+ /* the map strip above the house shows the way to its station */
+ .sheet{left:0;right:0;bottom:0;width:auto;height:70%;max-height:none;border-radius:24px 24px 0 0;animation:show .18s ease-out}
+ .app:has(.sheet:not([hidden])) .panel{visibility:hidden}
+ .gal{height:20dvh}
 }
+/* fade only: a sliding sheet puts the wrong button under a quick tap */
+@keyframes show{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pal" viewBox="0 0 96 96">
+ <ellipse cx="48" cy="86" rx="40" ry="8" fill="#F2B21B"/><ellipse cx="48" cy="86" rx="30" ry="5" fill="#000" opacity=".2"/>
+ <path d="M66 14h9v18h-9z" fill="#5C4A3A"/>
+ <rect x="20" y="38" width="56" height="48" rx="9" fill="#F8E9D2"/>
+ <path d="M12 45L44 13a6 6 0 0 1 8 0l32 32a4 4 0 0 1-3 7H15a4 4 0 0 1-3-7z" fill="#3A3E45"/>
+ <circle cx="38" cy="60" r="3.4" fill="#17181A"/><circle cx="58" cy="60" r="3.4" fill="#17181A"/><circle cx="39.2" cy="58.8" r="1.1" fill="#fff"/><circle cx="59.2" cy="58.8" r="1.1" fill="#fff"/>
+ <path d="M43 65q5 5 10 0" fill="none" stroke="#17181A" stroke-width="2.4" stroke-linecap="round"/><circle cx="31" cy="65" r="3" fill="#F2A48C" opacity=".7"/><circle cx="65" cy="65" r="3" fill="#F2A48C" opacity=".7"/>
+ <path d="M19 71h58v9H19z" fill="#F2B21B"/><path d="M58 74h11v16l-3-2-2.500 2-2.500-2-3 2z" fill="#DB9A0C"/>
+</symbol></svg>
 <div class="app">
  <div id="map" role="region" aria-label="แผนที่บ้าน"></div>
+ <button class="lb" id="lb" aria-label="สถานที่บนแผนที่" aria-controls="layers" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></button>
  <div class="layers" id="layers"></div>
- <aside class="panel" aria-label="รายการบ้าน">
-  <div class="ph"><h1>บ้านใกล้ MRT</h1><p><span class="live"><b></b><span id="upd">กำลังโหลด…</span></span> · บางแค–หลักสอง · ≤ 10 ล้าน</p></div>
-  <label class="work">ที่ทำงาน <select id="work" aria-label="สถานี MRT ที่ทำงาน"></select></label>
-  <div class="tabs" id="tabs" role="tablist"></div>
-  <div class="sort"><span id="count"></span><label>เรียง <select id="sort"><option value="mrt">ใกล้ MRT</option><option value="price">ราคาต่ำ–สูง</option><option value="commute">เดินทางเร็ว</option><option value="new">ใหม่ล่าสุด</option></select></label></div>
+ <aside class="panel" id="panel" aria-label="รายการบ้าน">
+  <div class="ph" id="ph"><div><h1 id="hi">บ้านใกล้ MRT</h1><p>บ้านใกล้ MRT · <span id="upd">กำลังโหลด…</span></p></div><svg viewBox="0 0 96 96" aria-hidden="true"><use href="#pal"/></svg><button class="grip" id="grip" aria-label="ขยายหรือย่อรายการบ้าน" aria-controls="list" aria-expanded="false"></button></div>
+  <div class="ask" id="ask"><button data-menu="want"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span id="askt"></span></button><button data-clear aria-label="ล้างที่เลือกไว้"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="tabs" id="tabs" role="group" aria-label="เลือกบ้านที่จะแสดง"><button class="tab" data-tab="all"></button><button class="tab" data-tab="pin"></button><button class="tab" data-menu="view" aria-haspopup="dialog"></button></div>
+  <div class="sort"><span id="count" aria-live="polite"></span><button class="by" id="by" data-menu="sort" aria-haspopup="dialog"></button></div>
   <div class="list" id="list"></div>
  </aside>
- <section class="sheet" id="sheet" hidden aria-live="polite"></section>
+ <section class="sheet" id="sheet" aria-label="รายละเอียดบ้าน" hidden></section>
+ <div class="toast" id="toast" role="status"></div>
+ <dialog class="dlg" id="dlg" aria-labelledby="dlgt"></dialog>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -110,113 +166,285 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtM=n=>n==null?'ไม่ระบุราคา':(n/1e6).toLocaleString('th-TH',{maximumFractionDigits:2})+' ล้าน';
 const ic={
+ home:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-2.500v9H14v-6h-4v6H5.500v-9H3z"/></svg>',
  bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
  train:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg>',
  star:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4L1.5 9.6 9 8.9z"/></svg>',
  ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v6H4V5h6"/></svg>',
- x:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+ next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l5 5L19 7"/></svg>',
+ down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+ x:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
 };
-// Blue Line: the branch from Lak Song to Tha Phra, then the loop from Tha Phra via Itsaraphap
-const BRANCH=['หลักสอง','บางแค','ภาษีเจริญ','เพชรเกษม 48','บางหว้า','บางไผ่','ท่าพระ'];
-const LOOP=['ท่าพระ','อิสรภาพ','สนามไชย','สามยอด','วัดมังกร','หัวลำโพง','สามย่าน','สีลม','ลุมพินี','คลองเตย','ศูนย์การประชุมแห่งชาติสิริกิติ์','สุขุมวิท','เพชรบุรี','พระราม 9','ศูนย์วัฒนธรรมแห่งประเทศไทย','ห้วยขวาง','สุทธิสาร','รัชดาภิเษก','ลาดพร้าว','พหลโยธิน','สวนจตุจักร','กำแพงเพชร','บางซื่อ','เตาปูน','บางโพ','บางอ้อ','บางพลัด','สิรินธร','บางยี่ขัน','บางขุนนนท์','ไฟฉาย','จรัญฯ 13'];
-const stops=(from,to)=>{const i=BRANCH.indexOf(from),j=BRANCH.indexOf(to);if(i<0)return null;if(j>=0)return Math.abs(i-j);const k=LOOP.indexOf(to);return k<0?null:(6-i)+Math.min(k,LOOP.length-k)};
-console.assert(stops('หลักสอง','สีลม')===13&&stops('บางแค','บางแค')===0&&stops('หลักสอง','จรัญฯ 13')===7,'stops self-check');
 const MRT=[['บางไผ่',13.72462,100.46508],['บางหว้า',13.72027,100.45702],['เพชรเกษม 48',13.71556,100.44545],['ภาษีเจริญ',13.71291,100.43433],['บางแค',13.71194,100.42234],['หลักสอง',13.71088,100.40948]];
 const POI=[['shop','เดอะมอลล์ บางแค',13.71325,100.40783],['shop','ซีคอน บางแค',13.71159,100.43411],['shop','บิ๊กซี เพชรเกษม',13.70687,100.38112],['shop','แม็คโคร บางบอน',13.67061,100.40793],['hosp','รพ.เกษมราษฎร์ บางแค',13.71011,100.39802],['hosp','รพ.พญาไท 3',13.72288,100.46406]];
 const km=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const near=o=>MRT.map(s=>[s[0],km(o.lat,o.lng,s[1],s[2])]).sort((a,b)=>a[1]-b[1])[0];
 
 let D;
 try{D=await (await fetch('data.json',{cache:'no-cache'})).json()}catch(e){document.body.insertAdjacentHTML('beforeend','<div class="err">โหลดข้อมูลไม่สำเร็จ ลองรีเฟรชอีกครั้ง</div>');return}
 const day=D.updated.slice(0,10);
+const hr=new Date().getHours();$('hi').textContent=hr<5||hr>=17?'สวัสดีตอนเย็น':hr<12?'สวัสดีตอนเช้า':'สวัสดีตอนบ่าย';
 $('upd').textContent='อัปเดต '+new Date(D.updated).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' น.';
-const LP=JSON.parse(localStorage.getItem('pins')||'{}'),LX=JSON.parse(localStorage.getItem('hides')||'{}');
+// Shared hide list from the Google Sheet (column Y), see sheet-sync.gs. Empty = this device only.
+const SYNC='https://script.google.com/macros/s/AKfycbxzWjk8ExmkshzLWtDdglUUjsIRNrotvyn55StueTyBRBvda6lV2e0tsZjm43fvm1R5/exec';
+const LP=JSON.parse(localStorage.getItem('pins')||'{}');
+// First paint uses whichever hide list is newer: this device's last copy or data.json. The Sheet then corrects it.
+const LX=!SYNC||+localStorage.getItem('hidesAt')>Date.parse(D.updated)?JSON.parse(localStorage.getItem('hides')||'{}'):{};
 const H=D.houses.map(h=>{
- const n=MRT.map(s=>[s[0],km(h.lat,h.lng,s[1],s[2])]).sort((a,b)=>a[1]-b[1])[0];
+ const n=near(h);
  const top=Math.max(h.was||0,...h.hist.map(x=>x[1]));
  return {...h,mrt:n[0],mrtKm:Math.round(n[1]*10)/10,top,drop:h.price!=null&&top>h.price,isNew:h.found===day,sold:/ขายแล้ว/.test(h.status),pin:h.id in LP?LP[h.id]:h.pin,hide:h.id in LX?LX[h.id]:!!h.hidden};
 });
-// Shared hide list from the Google Sheet (column Y), see sheet-sync.gs. Empty = this device only.
-const SYNC='https://script.google.com/macros/s/AKfycbxzWjk8ExmkshzLWtDdglUUjsIRNrotvyn55StueTyBRBvda6lV2e0tsZjm43fvm1R5/exec';
-if(SYNC){try{const r=await (await fetch(SYNC,{cache:'no-cache'})).json();const X=new Set(r.hidden||[]);H.forEach(h=>{h.hide=X.has(h.id);delete LX[h.id]});localStorage.setItem('hides',JSON.stringify(LX))}catch(e){}}
-let work=localStorage.getItem('work')||'';
-$('work').innerHTML='<option value="">เลือกสถานี MRT สายสีน้ำเงิน</option>'+[...BRANCH,...LOOP.slice(1)].map(s=>`<option${s===work?' selected':''}>${s}</option>`).join('');
-const commute=h=>{if(!work)return null;const s=stops(h.mrt,work);if(s==null)return null;const walk=Math.round(h.mrtKm*1.3*12),ride=Math.round(s*2.3);return {walk,ride,s,total:walk+5+ride}};
 
-const map=L.map('map',{zoomControl:false}).setView([13.703,100.415],14);
-L.control.zoom({position:'bottomright'}).addTo(map);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+const map=L.map('map',{zoomControl:false,zoomSnap:.25}).setView([13.703,100.415],14);
+L.control.zoom({position:'topleft'}).addTo(map);
+const phone=matchMedia('(max-width:900px)');
+if(phone.matches)map.attributionControl.setPosition('topleft'); // the panel covers the bottom corners
+map.attributionControl.setPrefix(false);
+// Our own map: OpenFreeMap's free street data (no key) drawn in this site's colours
+const dark=matchMedia('(prefers-color-scheme:dark)');
+const mapStyle=()=>{
+ const c=dark.matches?{land:'#1E2126',road:'#33373E',main:'#454A53',park:'#21352A',water:'#1C3442',building:'#292D33',label:'#A9AEB8'}
+  :{land:'#E9ECEF',road:'#FFFFFF',main:'#FFFFFF',park:'#D3E6D2',water:'#BFDDEE',building:'#DDE1E6',label:'#5C6068'};
+ const grow=(...z)=>['interpolate',['exponential',1.5],['zoom'],...z],is=(...v)=>['match',['get','class'],v,true,false];
+ const area=(id,layer,color,more={})=>({id,type:'fill',source:'o','source-layer':layer,paint:{'fill-color':color},...more});
+ const line=(id,layer,color,width,more={})=>({id,type:'line',source:'o','source-layer':layer,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':color,'line-width':width},...more});
+ // the map's own font: with the page's font MapLibre drops Thai vowels
+ const name=(id,layer,size,minzoom,filter,layout={})=>({id,type:'symbol',source:'o','source-layer':layer,minzoom,filter,layout:{'text-field':['coalesce',['get','name:th'],['get','name']],'text-font':['Noto Sans Bold'],'text-size':size,'text-max-width':8,...layout},paint:{'text-color':c.label,'text-halo-color':c.land,'text-halo-width':1.6}});
+ return {version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{o:{type:'vector',url:'https://tiles.openfreemap.org/planet'}},layers:[
+  {id:'land',type:'background',paint:{'background-color':c.land}},
+  area('green','landcover',c.park,{filter:is('grass','wood')}),area('park','park',c.park),area('water','water',c.water),
+  line('canal','waterway',c.water,grow(11,1,16,8)),area('building','building',c.building,{minzoom:14}),
+  line('lane','transportation',c.road,grow(12,.6,14,2,18,14),{filter:is('minor','service','track'),minzoom:12}),
+  line('street','transportation',c.road,grow(10,1,14,5,18,24),{filter:is('secondary','tertiary')}),
+  line('main','transportation',c.main,grow(9,1.5,14,7,18,30),{filter:is('motorway','trunk','primary')}),
+  name('lanes','transportation_name',12,15.5,is('minor','service'),{'symbol-placement':'line'}),
+  name('streets','transportation_name',12.5,12,is('motorway','trunk','primary','secondary','tertiary'),{'symbol-placement':'line','symbol-spacing':320}),
+  name('places','place',13,10,is('suburb','quarter','neighbourhood','town','village'))]};
+};
+const script=src=>new Promise((ok,no)=>document.head.append(Object.assign(document.createElement('script'),{src,onload:ok,onerror:no})));
+// loaded after the list is up; the map area is already the land colour, so nothing flashes
+script('https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js').then(()=>script('https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js')).then(()=>{
+ const layer=L.maplibreGL({style:mapStyle()}).addTo(map);
+ dark.addEventListener('change',()=>layer.getMaplibreMap().setStyle(mapStyle()));
+}).catch(()=>L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{className:'osm',maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map));
+dark.addEventListener('change',()=>pins()); // the route line's colour is read when drawn
 const G={mrt:L.layerGroup().addTo(map),shop:L.layerGroup().addTo(map),hosp:L.layerGroup().addTo(map)},gH=L.layerGroup().addTo(map),layerOn={mrt:true,shop:true,hosp:true};
-L.polyline(MRT.map(s=>[s[1],s[2]]),{color:'#4C86F0',weight:6,opacity:.9}).addTo(G.mrt);
+L.polyline(MRT.map(s=>[s[1],s[2]]),{color:'#3B74E8',weight:6}).addTo(G.mrt);
 MRT.forEach(s=>L.marker([s[1],s[2]],{icon:L.divIcon({className:'',html:'<div class="st"></div><div class="stl">MRT '+s[0]+'</div>',iconSize:[0,0]}),keyboard:false}).addTo(G.mrt));
-POI.forEach(p=>L.marker([p[2],p[3]],{icon:L.divIcon({className:'',html:`<div class="poi">${p[0]==='shop'?ic.bag:ic.plus}</div>`,iconSize:[0,0]}),title:p[1]}).bindTooltip(p[1],{direction:'top',offset:[0,-14]}).addTo(G[p[0]]));
+POI.forEach(p=>L.marker([p[2],p[3]],{icon:L.divIcon({className:'',html:`<div class="poi">${p[0]==='shop'?ic.bag:ic.plus}</div>`,iconSize:[0,0]}),title:p[1],zIndexOffset:-1000}).bindTooltip(p[1],{direction:'top',offset:[0,-14]}).addTo(G[p[0]]));
 
-const TABS=[['all','ยังขายอยู่',h=>!h.sold],['pin','ปักหมุด',h=>h.pin],['new','ใหม่วันนี้',h=>h.isNew],['drop','ราคาลด',h=>h.drop],['single','บ้านเดี่ยว',h=>h.type==='บ้านเดี่ยว'&&!h.sold],['first','มือ 1',null],['sold','อาจขายแล้ว',h=>h.sold]].map(x=>x[2]?[x[0],x[1],h=>!h.hide&&x[2](h)]:x).concat([['hidden','ตัดออกแล้ว',h=>h.hide]]);
+const TABS=[['all','ทั้งหมด',h=>!h.sold],['pin','เก็บไว้',h=>h.pin],['new','ใหม่วันนี้',h=>h.isNew],['drop','ราคาลด',h=>h.drop],['first','มือ 1',null],['sold','อาจขายแล้ว',h=>h.sold]].map(x=>x[2]?[x[0],x[1],h=>!h.hide&&x[2](h)]:x).concat([['hidden','ตัดออกแล้ว',h=>h.hide]]);
 const big=n=>n==null?1e12:n;
-const sorters={mrt:(a,b)=>a.mrtKm-b.mrtKm,price:(a,b)=>big(a.price)-big(b.price),commute:(a,b)=>big((commute(a)||{}).total)-big((commute(b)||{}).total),new:(a,b)=>b.found.localeCompare(a.found)};
-const thumb=(src,alt,cls)=>`<div class="${cls}">${src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)">`:'<div class="no">ยังไม่มีรูป<br>เปิดดูในประกาศ</div>'}</div>`;
-function imgFail(i){const d=document.createElement('div');d.className='no';d.innerHTML='รูปโหลดไม่ได้<br>เปิดดูในประกาศ';i.replaceWith(d)}
-const tags=h=>[h.pin&&'<span class="tag y">ปักหมุด</span>',h.isNew&&'<span class="tag g">ใหม่วันนี้</span>',h.drop&&`<span class="tag o">ลด ${Math.round((1-h.price/h.top)*100)}%</span>`,h.sold&&'<span class="tag r">อาจขายแล้ว</span>',h.status==='ยังไม่ยืนยัน'&&'<span class="tag">ยังไม่ยืนยันสถานะ</span>',`<span class="tag">${esc(h.type)}</span>`,`<span class="tag">${esc(h.hand)}</span>`].filter(Boolean).join('');
-let tab='all',sel=null,selP=null,PM=[];
+const sorters={mrt:(a,b)=>a.mrtKm-b.mrtKm,price:(a,b)=>big(a.price)-big(b.price),new:(a,b)=>b.found.localeCompare(a.found)};
+const noImg=t=>`<div class="no">${ic.home}<span>${t}</span></div>`;
+const thumb=(src,alt,cls)=>`<div class="${cls}">${src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)">`:noImg('ยังไม่มีรูป เปิดดูในประกาศ')}</div>`;
+window.imgFail=i=>{i.outerHTML=noImg('รูปโหลดไม่ได้ เปิดดูในประกาศ')}; // inline onerror runs in global scope
+const tags=h=>[h.isNew&&'<span class="tag a">ใหม่วันนี้</span>',h.drop&&`<span class="tag a">ลด ${lost(h)}%</span>`,h.sold&&'<span class="tag r">อาจขายแล้ว</span>',h.status==='ยังไม่ยืนยัน'&&'<span class="tag">ยังไม่ยืนยัน</span>'].filter(Boolean).join('');
+// What the family is looking for. A house that does not state its bedrooms cannot match a bedroom choice.
+const want={max:0,type:'',bed:0,st:''};
+const ASK=[['max','งบไม่เกิน',[[0,'ทุกราคา'],...[4,5,6,7,8,9].map(n=>[n,n+' ล้าน'])]],
+ ['type','แบบบ้าน',[['','ทุกแบบ'],...['บ้านเดี่ยว','บ้านแฝด','ทาวน์โฮม'].map(t=>[t,t])]],
+ ['bed','ห้องนอน',[[0,'เท่าไรก็ได้'],[3,'3 ขึ้นไป'],[4,'4 ขึ้นไป']]],
+ ['st','ใกล้ MRT สถานี',[['','ทุกสถานี'],...MRT.map(s=>[s[0],s[0]]).reverse()]]];
+const fits=h=>(!want.max||h.price!=null&&h.price<=want.max*1e6)&&(!want.type||h.type===want.type)&&(!want.bed||h.bed>=want.bed)&&(!want.st||h.mrt===want.st);
+const fitsProj=p=>(!want.max||p.from!=null&&p.from<=want.max*1e6)&&(!want.type||p.type.includes(want.type))&&(!want.bed||Math.max(0,...(p.bed.match(/\d+/g)||[]))>=want.bed)&&(!want.st||(p.lat==null?p.near.includes(want.st):near(p)[0]===want.st));
+const SORTS={mrt:'ใกล้ MRT',price:'ราคาต่ำ–สูง',new:'ใหม่ล่าสุด'};
+let sort='mrt',PROJ=[];
+let tab='all',sel=null,selP=null,ROWS=[],pos=0,more=!phone.matches;
+const lost=h=>Math.round((1-h.price/h.top)*100);
 
+const howMany=k=>{const x=TABS.find(x=>x[0]===k);return x[2]?H.filter(h=>x[2](h)&&fits(h)).length:D.projects.filter(fitsProj).length};
+const found=()=>tab==='first'||!ROWS.length&&showP()&&PROJ.length?`${PROJ.length} โครงการ`:`${ROWS.length} หลัง`;
 function render(){
- const t=TABS.find(x=>x[0]===tab),rows=t[2]?H.filter(t[2]).sort(sorters[$('sort').value]):[];
- $('tabs').innerHTML=TABS.map(x=>`<button class="tab${x[0]===tab?' on':''}" role="tab" aria-selected="${x[0]===tab}" data-tab="${x[0]}">${x[1]} <em>${x[2]?H.filter(x[2]).length:D.projects.length}</em></button>`).join('');
- $('count').textContent=t[2]?`${rows.length} หลัง`:`${D.projects.length} โครงการ`;
- let html=rows.map(h=>{const c=commute(h);return `<button class="it${h.id===sel?' on':''}${h.sold?' dim':''}" data-id="${h.id}">${thumb(h.img,h.name,'th')}<div><h3>${esc(h.name)}</h3><div class="tags">${tags(h)}</div><div class="m">${h.land?h.land+' ตร.ว. · ':''}${h.bed?h.bed+' นอน · ':''}MRT ${esc(h.mrt)} ${h.mrtKm} กม.${c?` · ${c.total} นาที`:''}</div><div class="p">${fmtM(h.price)}${h.drop?`<s>${fmtM(h.top)}</s>`:''}</div></div></button>`}).join('');
- const showP=tab==='all'||tab==='first';
- if(showP)html+='<div class="sec">โครงการใหม่ มือ 1</div>'+D.projects.map((p,i)=>`<button class="it${i===selP?' on':''}" data-proj="${i}">${thumb(p.img,p.name,'th')}<div><h3>${esc(p.name)}</h3><div class="tags"><span class="tag g">มือ 1</span><span class="tag">${esc(p.dev)}</span><span class="tag">${esc(p.status)}</span>${p.lat==null?'<span class="tag o">ยังไม่มีหมุด</span>':''}</div><div class="m">${esc(p.type)} · ${esc(p.area)} · ${esc(p.near)}</div><div class="p">เริ่ม ${fmtM(p.from)}${p.to?` – ${fmtM(p.to)}`:''}</div></div></button>`).join('');
- $('list').innerHTML=html||'<p class="empty">ยังไม่มีบ้านในหมวดนี้</p>';
- gH.clearLayers();PM=[];
- if(showP)D.projects.forEach((p,i)=>{if(p.lat==null)return;PM[i]=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:`<div class="pp pj${i===selP?' on':''}">${p.img?`<img src="${esc(p.img)}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createElement('i'))">`:'<i></i>'}มือ 1 · ${fmtM(p.from).replace(' ล้าน','ล.')}</div>`,iconSize:[0,0]}),title:p.name,zIndexOffset:i===selP?1000:0,riseOnHover:true}).bindPopup(`<div class="pop"><b>${esc(p.name)}</b>${esc(p.dev)} · ${esc(p.status)}<br>${esc(p.near)}${p.geo==='ซอย'?'<br>หมุดเป็นปากซอย ตำแหน่งโดยประมาณ':''}<br><a href="${esc(p.url)}" target="_blank" rel="noopener">เปิดเว็บโครงการ ↗</a></div>`).on('click',()=>{selP=i;sel=null;render();PM[i].openPopup()}).addTo(gH)});
- rows.forEach(h=>L.marker([h.lat,h.lng],{icon:L.divIcon({className:'',html:`<div class="pp${h.id===sel?' on':''}${h.pin?' pin':''}${h.isNew?' new':''}${h.sold?' dim':''}">${h.img?`<img src="${esc(h.img)}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createElement('i'))">`:'<i></i>'}${h.price==null?'?':fmtM(h.price).replace(' ล้าน','ล.')}</div>`,iconSize:[0,0]}),title:h.name,zIndexOffset:h.id===sel?1000:0,riseOnHover:true}).on('click',()=>choose(h.id,false)).addTo(gH));
- $('layers').innerHTML=[['mrt','MRT',ic.train],['shop','ห้าง/ตลาด',ic.bag],['hosp','โรงพยาบาล',ic.plus]].map(l=>`<button class="lt" aria-pressed="${layerOn[l[0]]}" data-layer="${l[0]}">${l[2]}${l[1]}</button>`).join('');
- sheet();
+ const t=TABS.find(x=>x[0]===tab),rows=ROWS=t[2]?H.filter(h=>t[2](h)&&fits(h)).sort(sorters[sort]):[];
+ PROJ=D.projects.map((p,i)=>i).filter(i=>fitsProj(D.projects[i]));
+ const extra=TABS.indexOf(t)>1;
+ document.querySelectorAll('#tabs [data-tab]').forEach(b=>{b.innerHTML=`${TABS.find(x=>x[0]===b.dataset.tab)[1]} <em>${howMany(b.dataset.tab)}</em>`;b.setAttribute('aria-pressed',b.dataset.tab===tab)});
+ const m=document.querySelector('#tabs [data-menu]');m.innerHTML=(extra?t[1]:'เพิ่มเติม')+ic.down;m.setAttribute('aria-pressed',extra);
+ $('by').innerHTML=SORTS[sort]+ic.down;
+ const said=[want.max&&`ไม่เกิน ${want.max} ล้าน`,want.type,want.bed&&`${want.bed} นอนขึ้นไป`,want.st&&`ใกล้ MRT ${want.st}`].filter(Boolean).join(' · ');
+ $('askt').textContent=said||'อยากได้บ้านแบบไหน?';$('ask').classList.toggle('on',!!said);
+ $('count').textContent=found();
+ const hot=tab==='all'&&(rows.find(h=>h.isNew)||rows.filter(h=>h.drop).sort((a,b)=>lost(b)-lost(a))[0]);
+ let html=hot?`<button class="row hot" data-id="${hot.id}"><i class="ic">${hot.isNew?ic.star:ic.down}</i><div><b>${hot.isNew?'ใหม่วันนี้':`ราคาลด ${lost(hot)}%`}</b><span>${fmtM(hot.price)} · ${esc(hot.name)}</span></div></button>`:'';
+ html+=rows.map(h=>`<button class="it${h.id===sel?' on':''}${h.sold?' dim':''}" data-id="${h.id}">${thumb(h.img,h.name,'th')}<div><h3>${esc(h.name)}</h3><div class="m">${esc(h.type)}${h.bed?` · ${h.bed} นอน`:''}${h.land?` · ${h.land} ตร.ว.`:''}</div><div class="m">MRT ${esc(h.mrt)} ${h.mrtKm} กม.</div><div class="p">${fmtM(h.price)}${h.drop?`<s>${fmtM(h.top)}</s>`:''}${tags(h)}</div></div></button>`).join('');
+ if(showP()&&PROJ.length)html+='<h2 class="sec">โครงการใหม่ มือ 1</h2>'+PROJ.map(i=>{const p=D.projects[i];return `<button class="it${i===selP?' on':''}" data-proj="${i}">${thumb(p.img,p.name,'th')}<div><h3>${esc(p.name)}</h3><div class="m">${esc(p.dev)} · ${esc(p.type)} · ${esc(p.status)}</div><div class="m">${esc(p.near)}${p.lat==null?' · ยังไม่มีหมุด':''}</div><div class="p">เริ่ม ${fmtM(p.from)}</div></div></button>`}).join('');
+ $('list').innerHTML=html||'<p class="empty"><svg viewBox="0 0 96 96" aria-hidden="true"><use href="#pal"/></svg>ไม่มีบ้านที่ตรงกับที่เลือก</p>';
+ $('layers').innerHTML=[['mrt','MRT',ic.train],['shop','ห้าง/ตลาด',ic.bag],['hosp','โรงพยาบาล',ic.plus]].map(l=>`<button class="lt" aria-pressed="${layerOn[l[0]]}" data-layer="${l[0]}"><i class="ic">${l[2]}</i>${l[1]}</button>`).join('');
+ map.closePopup();pins();sheet();
 }
+const showP=()=>tab==='all'||tab==='first';
+
+// Pins closer than one pill to a group's first pin join that group, so what is drawn never overlaps.
+const cluster=pts=>{const g=[];pts.forEach(p=>{const q=g.find(q=>Math.abs(q[0].x-p.x)<86&&Math.abs(q[0].y-p.y)<46);q?q.push(p):g.push([p])});return g};
+console.assert(cluster([{x:0,y:0},{x:50,y:20},{x:90,y:0},{x:0,y:46}]).map(g=>g.length).join()==='2,1,1','cluster self-check');
+function pins(){
+ gH.clearLayers();$('map').classList.toggle('far',map.getZoom()<14);
+ const all=ROWS.map(h=>({h,lat:h.lat,lng:h.lng,on:h.id===sel}));
+ if(showP())PROJ.forEach(i=>{const p=D.projects[i];p.lat!=null&&all.push({p,i,lat:p.lat,lng:p.lng,on:i===selP})});
+ all.forEach(o=>Object.assign(o,(({x,y})=>({x,y}))(map.project([o.lat,o.lng]))));
+ const short=n=>n==null?'?':fmtM(n).replace(' ล้าน','ล.');
+ const mark=(o,cls,html,title,go)=>L.marker([o.lat,o.lng],{icon:L.divIcon({className:'',html:`<div class="pp ${cls}">${html}</div>`,iconSize:[0,0]}),title,zIndexOffset:o.on?1000:0,riseOnHover:true}).on('click',go).addTo(gH);
+ [...cluster(all.filter(o=>!o.on)),...all.filter(o=>o.on).map(o=>[o])].forEach(g=>{
+  const o=g[0],{h,p}=o;
+  if(g.length>1)mark(o,'cl',g.length,`${g.length} หลังบริเวณนี้`,()=>openGroup(g));
+  else if(p)mark(o,'pj'+(o.on?' on':''),'มือ 1 · '+short(p.from),p.name,()=>chooseProj(o.i));
+  else mark(o,(o.on?'on':'')+(h.isNew?' new':'')+(h.sold?' dim':''),short(h.price)+(h.pin?'<b>★</b>':''),h.name,()=>choose(h.id));
+ });
+ const h=H.find(h=>h.id===sel);if(!h)return;
+ // the way from the chosen house to its station: a straight line, not the road
+ const s=station(h);
+ L.polyline([[h.lat,h.lng],[s[1],s[2]]],{color:getComputedStyle(document.documentElement).getPropertyValue('--text'),weight:3,dashArray:'2 8',interactive:false}).addTo(gH);
+ L.marker([s[1],s[2]],{icon:L.divIcon({className:'',html:`<div class="st stop"></div><div class="stl stop">MRT ${s[0]}</div>`,iconSize:[0,0]}),interactive:false,keyboard:false}).addTo(gH);
+}
+const station=h=>MRT.find(s=>s[0]===h.mrt);
+function openGroup(g){
+ const b=L.latLngBounds(g.map(o=>[o.lat,o.lng]));
+ if(map.getZoom()<17&&!b.getSouthWest().equals(b.getNorthEast()))return map.fitBounds(b,{...pad(),maxZoom:17});
+ // same spot: zooming cannot split them, so list them
+ popup(g[0],g.map(o=>`<button class="pl" ${o.h?`data-id="${o.h.id}"`:`data-proj="${o.i}"`}>${esc((o.h||o.p).name)}<br><span>${fmtM(o.h?o.h.price:o.p.from)}</span></button>`).join(''));
+}
+const popup=(o,html)=>map.openPopup(`<div class="pop">${html}</div>`,[o.lat,o.lng],{offset:[0,-14],maxHeight:260,closeButton:false,autoPanPaddingTopLeft:pad().paddingTopLeft,autoPanPaddingBottomRight:pad().paddingBottomRight});
+
 function sheet(){
  const h=H.find(x=>x.id===sel),el=$('sheet');
  if(!h){el.hidden=true;return}
- el.hidden=false;
- const c=commute(h),hs=h.hist.length?h.hist:[[h.found,h.price]],vals=hs.map(x=>x[1]).filter(v=>v!=null),mx=Math.max(...vals),mn=Math.min(...vals);
+ const top=el.dataset.house===h.id?el.querySelector('.sc').scrollTop:0,key=el.contains(document.activeElement)&&document.activeElement.dataset.k;
+ el.hidden=false;el.dataset.house=h.id;
+ const at=ROWS.indexOf(h);if(at>=0)pos=at;
+ const hs=h.hist.length?h.hist:[[h.found,h.price]],vals=hs.map(x=>x[1]).filter(v=>v!=null),mx=Math.max(...vals),mn=Math.min(...vals);
  const pts=hs.length>1?hs.map((x,i)=>`${i/(hs.length-1)*300},${mx===mn?18:32-(x[1]-mn)/(mx-mn)*28}`).join(' '):'0,18 300,18';
- el.innerHTML=`<div class="gal">${h.img?`<img src="${esc(h.img)}" alt="${esc(h.name)}" referrerpolicy="no-referrer" onerror="imgFail(this)">`:'<div class="no">ยังไม่มีรูป · เปิดดูในประกาศ</div>'}</div>
- <div class="sb"><button class="x" data-close aria-label="ปิด">${ic.x}</button><h2>${esc(h.name)}</h2><div class="loc">${esc(h.loc)} · ${esc(h.cond)}</div>
- <div class="price"><b>${h.price==null?'ไม่ระบุราคา':'฿'+h.price.toLocaleString('th-TH')}</b>${h.drop?`<s>฿${h.top.toLocaleString('th-TH')}</s>`:''}</div><div class="tags">${tags(h)}</div>
+ el.innerHTML=`<div class="sc"><div class="gal">${h.img?`<img src="${esc(h.img)}" alt="${esc(h.name)}" referrerpolicy="no-referrer" onerror="imgFail(this)">`:noImg('ยังไม่มีรูป เปิดดูในประกาศ')}</div>
+ <div class="sb"><div class="price"><b>${h.price==null?'ไม่ระบุราคา':'฿'+h.price.toLocaleString('th-TH')}</b>${h.drop?`<s>฿${h.top.toLocaleString('th-TH')}</s>`:''}</div><h2>${esc(h.name)}</h2><div class="loc">${esc(h.type)} ${esc(h.hand)} · ${esc(h.cond)}</div><div class="tags">${tags(h)}</div>
  <div class="kv"><div><b>${h.land??'–'}</b><span>ตร.ว.</span></div><div><b>${h.area??'–'}</b><span>ตร.ม.</span></div><div><b>${h.bed??'–'}</b><span>นอน</span></div><div><b>${h.bath??'–'}</b><span>น้ำ</span></div></div>
- ${c?`<div class="cm"><div class="n">${c.total}<small> นาที</small></div><div class="bar"><i style="flex:${c.walk};background:#D8B878"></i><i style="flex:5;background:#5B6661"></i><i style="flex:${Math.max(c.ride,1)};background:#4C86F0"></i></div><div class="lg">ไปสถานี${esc(work)} โดยประมาณ · ถึง MRT ${esc(h.mrt)} ~${c.walk} นาที (${h.mrtKm} กม.) · รอรถ 5 · นั่ง ${c.s} สถานี ${c.ride} นาที</div></div>`:`<div class="cm"><div class="lg">MRT ${esc(h.mrt)} ห่าง ${h.mrtKm} กม. (เส้นตรง) · เลือกสถานีที่ทำงานด้านซ้ายเพื่อดูเวลาเดินทาง</div></div>`}
- <div class="hist"><svg viewBox="0 0 300 36" preserveAspectRatio="none" aria-label="ประวัติราคา"><polyline points="${pts}" fill="none" stroke="#D8B878" stroke-width="2"/></svg><span>${h.drop?'ราคาลดจาก '+fmtM(h.top):'ราคายังไม่เปลี่ยน'}<br>พบครั้งแรก ${esc(h.found)} · เช็กล่าสุด ${esc(h.checked)}</span></div>
+ <div class="row"><i class="ic">${ic.train}</i><div><b>MRT ${esc(h.mrt)} ${h.mrtKm} กม.</b><span>ระยะเส้นตรง${h.mrtKm<=2?` · เดินประมาณ ${Math.round(h.mrtKm*1.3*12)} นาที`:''}</span></div></div>
+ <div class="row"><i class="ic">${ic.home}</i><div><b>${esc(h.loc)}</b><span>${h.geo==='ประมาณ'?'ตำแหน่งบนแผนที่เป็นค่าประมาณ':'ที่ตั้ง'}</span></div></div>
+ <details class="more"${more?' open':''}><summary class="row"><i class="ic">${ic.down}</i><div><b>รายละเอียดเพิ่ม</b><span>${h.drop?'ราคาลดจาก '+fmtM(h.top):'ราคายังไม่เปลี่ยน'} · เช็กล่าสุด ${esc(h.checked)}</span></div></summary>
  ${h.note?`<p class="nt">${esc(h.note)}</p>`:''}
- <div class="acts"><a class="btn s" href="${esc(h.url)}" target="_blank" rel="noopener">${ic.ext}ดูประกาศและรูปทั้งหมด</a><button class="btn" data-pin="${h.id}" aria-pressed="${h.pin}">${ic.star}${h.pin?'เลิกปักหมุด':'ปักหมุด'}</button><button class="btn" data-hide="${h.id}" aria-pressed="${h.hide}">${ic.x}${h.hide?'เอากลับมาแสดง':'ตัดออก ไม่ต้องแสดง'}</button></div>
- <p class="small">${SYNC?'ตัดออกมีผลทุกเครื่อง (ติ๊กคอลัมน์ Y ใน Sheet) · ปักหมุดจำไว้ในเครื่องนี้ · ปักหมุดให้ทุกเครื่องได้ที่':'ปักหมุดและตัดออกในเว็บจะจำไว้ในเครื่องนี้ · ให้มีผลทุกเครื่องได้ที่'} <a href="${esc(D.sheet)}" target="_blank" rel="noopener" style="color:var(--gold)">Google Sheet</a>${h.geo==='ประมาณ'?' · ตำแหน่งบนแผนที่เป็นค่าประมาณ':''}</p></div>`;
+ <div class="hist"><svg viewBox="0 0 300 36" preserveAspectRatio="none" role="img" aria-label="ประวัติราคา"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><span>พบครั้งแรก ${esc(h.found)}</span></div>
+ <p class="small">${SYNC?'ตัดออกมีผลทุกเครื่อง · เก็บไว้จำในเครื่องนี้ · เก็บไว้ให้ทุกเครื่องได้ที่':'เก็บไว้และตัดออกจำในเครื่องนี้ · ให้มีผลทุกเครื่องได้ที่'} <a href="${esc(D.sheet)}" target="_blank" rel="noopener">Google Sheet</a></p></details></div></div>
+ ${at>=0?`<span class="ps">${at+1} / ${ROWS.length}</span>`:''}<button class="x" data-close data-k="x" aria-label="ปิด">${ic.x}</button>
+ <div class="acts"><a class="btn s" data-k="url" href="${esc(h.url)}" target="_blank" rel="noopener">${ic.ext}ดูประกาศ</a><button class="btn" data-k="hide" data-hide="${h.id}">${ic.x}${h.hide?'เอากลับมา':'ตัดออก'}</button><button class="btn" data-k="pin" data-pin="${h.id}" aria-pressed="${h.pin}">${ic.star}เก็บไว้</button>${ROWS.some(r=>r!==h)?`<button class="btn" data-k="next" data-next>${ic.next}หลังต่อไป</button>`:''}</div>`;
+ el.querySelector('.sc').scrollTop=top;
+ if(key)el.querySelector(`[data-k="${key}"]`)?.focus({preventScroll:true});
 }
-function choose(id,fly=true){
+
+// Phone panel: three heights, dragged or tapped by its header
+let snap='half';
+const sizes=()=>{const H=$('panel').parentElement.clientHeight,t=$('tabs');return {peek:t.offsetTop+t.offsetHeight+4,half:Math.round(H*.52),full:H-72}};
+const setSnap=s=>{snap=s;$('panel').style.setProperty('--h',sizes()[s]+'px');$('grip').setAttribute('aria-expanded',s==='full')};
+let dragged=false;
+$('ph').onpointerdown=e=>{
+ dragged=false;if(!phone.matches)return;
+ const y0=e.clientY,h0=$('panel').offsetHeight,ph=$('ph');let h=h0;
+ ph.setPointerCapture(e.pointerId);
+ ph.onpointermove=m=>{if(Math.abs(m.clientY-y0)>6)dragged=true;if(!dragged)return;const z=sizes();h=Math.max(z.peek,Math.min(z.full,h0+y0-m.clientY));$('panel').classList.add('drag');$('panel').style.setProperty('--h',h+'px')};
+ ph.onpointerup=ph.onpointercancel=()=>{
+  ph.onpointermove=ph.onpointerup=ph.onpointercancel=null;$('panel').classList.remove('drag');if(!dragged)return;
+  setTimeout(()=>dragged=false); // after the click that ends this drag
+  const z=sizes(),k=['peek','half','full'],d=h-h0,i=k.indexOf(snap);
+  // a short flick moves one step, a long drag lands on the nearest height
+  const near=k.reduce((a,b)=>Math.abs(z[b]-h)<Math.abs(z[a]-h)?b:a);
+  setSnap(near===snap&&Math.abs(d)>30?k[Math.max(0,Math.min(2,i+Math.sign(d)))]:near);
+ };
+};
+$('ph').onclick=()=>{if(phone.matches&&!dragged)setSnap(snap==='full'?'half':snap==='half'?'full':'half')};
+addEventListener('resize',()=>setSnap(snap));
+
+// the part of the map that the panel, or the open house, leaves free
+const pad=(x=24)=>phone.matches?{paddingTopLeft:[x,76],paddingBottomRight:[x,(sel?$('panel').parentElement.clientHeight*.7:sizes()[snap==='full'?'half':snap])+36]}
+ :{paddingTopLeft:[480,50],paddingBottomRight:[sel?Math.min(470,innerWidth-680):40,50]};
+function fly(o){
+ const z=Math.max(15,map.getZoom()),p=map.project([o.lat,o.lng],z);
+ if(phone.matches)p.y+=sizes()[snap]/2; // centre in the part of the map the panel leaves free
+ map.flyTo(map.unproject(p,z),z,{duration:.6});
+}
+function choose(id){
+ if(!history.state?.sheet)history.pushState({sheet:1},''); // so the phone's back button closes the house
  sel=id;selP=null;render();
- const h=H.find(x=>x.id===id);
- if(fly)map.flyTo([h.lat,h.lng],15,{duration:.6});
+ document.querySelector('.it.on')?.scrollIntoView({block:'nearest'});
+ const h=H.find(x=>x.id===id),s=station(h);
+ map.flyToBounds([[h.lat,h.lng],[s[1],s[2]]],{...pad(56),maxZoom:16,duration:.6});
+}
+const shut=()=>{sel=null;render()};
+const close=()=>history.state?.sheet?history.back():shut();
+addEventListener('popstate',()=>{if(sel)shut()});
+function next(){
+ const i=ROWS.findIndex(h=>h.id===sel),h=ROWS[(i<0?pos:i+1)%ROWS.length];
+ h?choose(h.id):close();
 }
 function chooseProj(i){
  const p=D.projects[i];
  if(p.lat==null){open(p.url,'_blank','noopener');return}
- selP=i;sel=null;render();
- // on phones the map sits above the list, so bring it into view to show the pin
- if(innerWidth<=900)$('map').scrollIntoView({behavior:'smooth',block:'start'});
- map.flyTo([p.lat,p.lng],15,{duration:.6});map.once('moveend',()=>PM[i]&&PM[i].openPopup());
+ selP=i;sel=null;if(phone.matches&&snap==='full')setSnap('half');render();
+ map.once('moveend',()=>selP===i&&popup(p,`<b>${esc(p.name)}</b>${esc(p.dev)} · ${esc(p.status)}<br>${esc(p.near)}${p.geo==='ซอย'?'<br>หมุดเป็นปากซอย ตำแหน่งโดยประมาณ':''}<br><a href="${esc(p.url)}" target="_blank" rel="noopener">เปิดเว็บโครงการ ↗</a>`));
+ fly(p);
+}
+
+// Our own menus, all in one dialog
+function openMenu(kind){
+ const d=$('dlg'),head=t=>`<div class="dh"><h2 id="dlgt">${t}</h2><button data-shut aria-label="ปิด">${ic.x}</button></div>`;
+ const rows=(title,opts,cur)=>head(title)+`<div class="db">${opts.map(([v,t,n])=>`<button class="row" data-pick="${kind}" data-v="${v}" aria-pressed="${v===cur}"><span style="font-size:inherit;color:inherit;font-weight:inherit">${t}${n==null?'':`<em>${n}</em>`}</span>${ic.check}</button>`).join('')}</div>`;
+ d.innerHTML=kind==='view'?rows('ดูบ้านกลุ่มไหน',TABS.slice(2).map(x=>[x[0],x[1],howMany(x[0])]),tab)
+  :kind==='sort'?rows('เรียงตาม',Object.entries(SORTS),sort)
+  :head('อยากได้บ้านแบบไหน?')+`<div class="db">${ASK.map(([k,t,o])=>`<h3 id="q-${k}">${t}${k==='bed'?' <small>บ้านที่ไม่บอกจำนวนห้องจะไม่แสดง</small>':''}</h3><div class="opts" role="group" aria-labelledby="q-${k}">${o.map(([v,l])=>`<button class="tab" data-want="${k}" data-v="${v}" aria-pressed="${v===want[k]}">${l}</button>`).join('')}</div>`).join('')}</div><div class="df"><button class="btn" data-clear>ล้าง</button><button class="btn s" data-shut></button></div>`;
+ menuCount();d.showModal();
+}
+const menuCount=()=>{const b=document.querySelector('.df .s');if(b)b.textContent=ROWS.length||PROJ.length&&showP()?`ดู ${found()}`:'ไม่มีบ้านที่ตรง'};
+function frame(){ // show every match on the map
+ const at=[...ROWS,...(showP()?PROJ.map(i=>D.projects[i]).filter(p=>p.lat!=null):[])].map(o=>[o.lat,o.lng]);
+ if(at.length)map.fitBounds(at,{...pad(48),maxZoom:16});
+}
+const setWant=o=>{Object.assign(want,o);render();$('list').scrollTop=0;document.querySelectorAll('[data-want]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(want[b.dataset.want])));menuCount();frame()};
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()}; // a tap on the dimmed page
+
+let toastT;
+const toast=html=>{clearTimeout(toastT);$('toast').innerHTML=html;toastT=setTimeout(()=>$('toast').innerHTML='',7000)};
+const cacheHides=()=>{localStorage.setItem('hides',JSON.stringify(Object.fromEntries(H.map(h=>[h.id,h.hide]))));localStorage.setItem('hidesAt',Date.now())};
+const touched=new Set(),queue={};
+function setHide(h,want){
+ h.hide=want;touched.add(h.id);cacheHides();
+ if(!SYNC)return;
+ // one house's writes go in order, so a quick undo cannot overtake the hide it undoes
+ queue[h.id]=(queue[h.id]||Promise.resolve()).then(()=>fetch(SYNC+'?id='+encodeURIComponent(h.id)+'&hide='+(want?1:0),{keepalive:true})).then(r=>r.json())
+  .then(r=>{if(r.hidden.includes(h.id)!==want)throw new Error('not saved')})
+  .catch(()=>{if(h.hide!==want)return;h.hide=!want;cacheHides();render();toast(`บันทึก "${esc(h.name)}" ไม่สำเร็จ ลองอีกครั้ง`)});
 }
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-tab],[data-id],[data-proj],[data-close],[data-pin],[data-hide],[data-layer]');if(!t)return;
- if(t.dataset.tab){tab=t.dataset.tab;render()}
+ if(!e.target.closest('#lb,#layers')){$('layers').classList.remove('open');$('lb').setAttribute('aria-expanded',false)}
+ const t=e.target.closest('[data-tab],[data-id],[data-proj],[data-close],[data-pin],[data-hide],[data-next],[data-undo],[data-layer],[data-menu],[data-shut],[data-pick],[data-want],[data-clear]');if(!t)return;
+ if(t.dataset.tab){tab=t.dataset.tab;render();$('list').scrollTop=0}
+ else if(t.dataset.menu)openMenu(t.dataset.menu);
+ else if(t.hasAttribute('data-shut'))$('dlg').close();
+ else if(t.dataset.want)setWant({[t.dataset.want]:typeof want[t.dataset.want]==='number'?+t.dataset.v:t.dataset.v});
+ else if(t.hasAttribute('data-clear'))setWant({max:0,type:'',bed:0,st:''});
+ else if(t.dataset.pick){$('dlg').close();if(t.dataset.pick==='sort')sort=t.dataset.v;else tab=t.dataset.v;render();$('list').scrollTop=0}
  else if(t.dataset.id)choose(t.dataset.id);
  else if(t.dataset.proj)chooseProj(+t.dataset.proj);
- else if(t.hasAttribute('data-close')){sel=null;render()}
+ else if(t.hasAttribute('data-close'))close();
+ else if(t.hasAttribute('data-next'))next();
  else if(t.dataset.pin){const h=H.find(x=>x.id===t.dataset.pin);h.pin=!h.pin;LP[h.id]=h.pin;localStorage.setItem('pins',JSON.stringify(LP));render()}
- else if(t.dataset.hide){const h=H.find(x=>x.id===t.dataset.hide);h.hide=!h.hide;LX[h.id]=h.hide;localStorage.setItem('hides',JSON.stringify(LX));if(SYNC)fetch(SYNC+'?id='+encodeURIComponent(h.id)+'&hide='+(h.hide?1:0),{mode:'no-cors'}).catch(()=>{});sel=null;render()}
- else if(t.dataset.layer){const k=t.dataset.layer;layerOn[k]=!layerOn[k];layerOn[k]?G[k].addTo(map):map.removeLayer(G[k]);render()}
+ else if(t.dataset.hide){const h=H.find(x=>x.id===t.dataset.hide);setHide(h,!h.hide);render();next();toast(`${h.hide?'ตัดออกแล้ว':'เอากลับมาแล้ว'}<button data-undo="${h.id}">เลิกทำ</button>`)}
+ else if(t.dataset.undo){const h=H.find(x=>x.id===t.dataset.undo);setHide(h,!h.hide);toast('');choose(h.id)}
+ else if(t.dataset.layer){const k=t.dataset.layer;layerOn[k]=!layerOn[k];layerOn[k]?G[k].addTo(map):map.removeLayer(G[k]);t.setAttribute('aria-pressed',layerOn[k])}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel){sel=null;render()}});
-$('sort').onchange=render;
-$('work').onchange=e=>{work=e.target.value;localStorage.setItem('work',work);render()};
-render();
-map.fitBounds(L.latLngBounds(H.filter(h=>!h.sold&&!h.hide).map(h=>[h.lat,h.lng]).concat(MRT.map(s=>[s[1],s[2]]))),{paddingTopLeft:[innerWidth>900?440:20,40],paddingBottomRight:[20,40]});
-if(innerWidth>900){sel=(H.find(h=>h.pin&&h.img&&!h.hide)||H.find(h=>h.img&&!h.sold&&!h.hide)||{}).id;render()}
+document.addEventListener('toggle',e=>{if(e.target.matches?.('.more'))more=e.target.open},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel&&!$('dlg').open)close()});
+$('lb').onclick=()=>$('lb').setAttribute('aria-expanded',$('layers').classList.toggle('open'));
+history.replaceState(null,'');
+setSnap('half');
+if(!phone.matches)sel=(H.find(h=>h.pin&&h.img&&!h.hide)||H.find(h=>h.img&&!h.sold&&!h.hide)||{}).id;
+map.fitBounds(L.latLngBounds(H.filter(h=>!h.sold&&!h.hide).map(h=>[h.lat,h.lng]).concat(MRT.map(s=>[s[1],s[2]]))),{...pad(),animate:false});
+render();setSnap('half');
+map.on('zoomend',pins);
+if(SYNC)fetch(SYNC,{cache:'no-cache'}).then(r=>r.json()).then(r=>{
+ const X=new Set(r.hidden||[]);let changed=false;
+ // a house changed here since the page opened is newer than this answer
+ H.forEach(h=>{if(touched.has(h.id)||h.hide===X.has(h.id))return;h.hide=!h.hide;changed=true});
+ cacheHides();if(changed)render();
+}).catch(()=>{});
 })();
 </script></body></html>
