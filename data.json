@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-29T13:20:00+07:00",
+ "updated": "2026-12-30T07:20:00+07:00",
  "sheet": "https://docs.google.com/spreadsheets/d/1boSJU5nc_TYHnZh1auTI-aPWJzwiFTDa2HtI9WxRLFE/edit",
  "houses": [
   {
    "id": "BK001",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "found": "2026-12-06",
    "type": "บ้านแฝด",
    "hand": "มือ 2",
@@ -99,7 +99,7 @@
    "id": "BK004",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "found": "2026-12-06",
    "type": "บ้านเดี่ยว",
    "hand": "มือ 2",
@@ -130,7 +130,7 @@
    "id": "BK005",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "found": "2026-12-06",
    "type": "บ้านเดี่ยว",
    "hand": "มือ 2",
@@ -781,7 +781,7 @@
    "id": "BK026",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "found": "2026-12-10",
    "type": "ทาวน์โฮม",
    "hand": "มือ 2",
@@ -843,7 +843,7 @@
    "id": "BK028",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "found": "2026-12-11",
    "type": "บ้านเดี่ยว",
    "hand": "มือ 2",
@@ -905,7 +905,7 @@
    "id": "BK030",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "found": "2026-12-12",
    "type": "บ้านเดี่ยว",
    "hand": "มือ 2",
@@ -992,7 +992,7 @@
      8500000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK033",
@@ -1029,7 +1029,7 @@
    "id": "BK034",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "found": "2026-12-12",
    "type": "บ้านแฝด",
    "hand": "มือ 2",
@@ -1085,13 +1085,13 @@
      3690000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK036",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "found": "2026-12-12",
    "type": "บ้านแฝด",
    "hand": "มือ 2",
@@ -1215,7 +1215,7 @@
    "id": "BK040",
    "pin": false,
    "status": "ยังขาย",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "found": "2026-12-13",
    "type": "บ้านเดี่ยว",
    "hand": "มือ 2 (NPA SAM)",
@@ -1271,7 +1271,7 @@
      9053000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK042",
@@ -1302,7 +1302,7 @@
      5370000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK043",
@@ -1333,7 +1333,7 @@
      5459000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK044",
@@ -1395,7 +1395,7 @@
      3517000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK046",
@@ -1705,7 +1705,7 @@
      4000000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK056",
@@ -1767,7 +1767,7 @@
      3350000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK058",
@@ -1798,7 +1798,7 @@
      2790000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK059",
@@ -1829,7 +1829,7 @@
      10000000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK060",
@@ -1860,7 +1860,7 @@
      3890000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK061",
@@ -1891,7 +1891,7 @@
      2500000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK062",
@@ -1922,7 +1922,7 @@
      2550000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK063",
@@ -1953,7 +1953,7 @@
      4700000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK064",
@@ -1984,7 +1984,7 @@
      3990000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK065",
@@ -2015,7 +2015,7 @@
      2350000
     ]
    ],
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "BK066",
@@ -2046,7 +2046,7 @@
      5699000
     ]
    ],
-   "hidden": false
+   "hidden": true
   }
  ],
  "projects": [
